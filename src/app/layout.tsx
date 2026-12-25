@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: 'Impackt Gifting Solutions',
     title: 'Impackt Gifting Solutions | Premium Gifts for Every Occasion',
     description: 'Discover premium corporate gifting, personalized gifts, and luxury employee gifts. Custom branding, bulk orders, and curated hampers for every occasion.',
-    images: ['/og-image.jpg'],
+    images: ['/favicon.png'],
   },
 };
 

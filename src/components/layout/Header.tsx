@@ -3,11 +3,12 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, ShoppingBag, User, ChevronRight, Moon, Sun, LogOut, Heart, Settings, LogIn, UserPlus, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Search, ShoppingBag, User, ChevronRight, Moon, Sun, LogOut, Heart, Settings, LogIn, UserPlus, LayoutDashboard, Package } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useWishlist } from '@/lib/wishlist-context';
 import { useTheme } from '@/lib/theme-context';
 import { useAuth } from '@/lib/auth-context';
+import { ADMIN_EMAIL } from '@/lib/admin';
 import { useCategories } from '@/hooks/useShopData';
 import SearchModal from '@/components/search/SearchModal';
 import AuthModal from '@/components/auth/AuthModal';
@@ -58,7 +59,7 @@ export default function Header() {
 
   const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Guest';
 
-  const isAdmin = user?.email === 'vrajeshshah58@gmail.com' && profile?.role === 'admin';
+  const isAdmin = user?.email === ADMIN_EMAIL && profile?.role === 'admin';
 
   return (
     <>
@@ -113,12 +114,20 @@ export default function Header() {
               <Link href="/about" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/about') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>About</Link>
               <Link href="/contact" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Contact</Link>
               {isAdmin && (
-                <Link href="/admin" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/admin') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>
-                  <span className="flex items-center gap-1.5">
-                    <LayoutDashboard className="w-4 h-4" />
-                    Admin Dashboard
-                  </span>
-                </Link>
+                <>
+                  <Link href="/admin/inventory" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/admin/inventory') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>
+                    <span className="flex items-center gap-1.5">
+                      <Package className="w-4 h-4" />
+                      Inventory
+                    </span>
+                  </Link>
+                  <Link href="/admin" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/admin') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>
+                    <span className="flex items-center gap-1.5">
+                      <LayoutDashboard className="w-4 h-4" />
+                      Admin Dashboard
+                    </span>
+                  </Link>
+                </>
               )}
             </nav>
 
@@ -159,9 +168,14 @@ export default function Header() {
                             <Settings className="w-4 h-4" /> Settings & Preferences
                           </Link>
                           {isAdmin && (
-                            <Link href="/admin" onClick={() => setIsAccountOpen(false)} className="flex items-center gap-3 px-5 py-3 text-sm text-accent font-medium hover:bg-cream dark:hover:bg-stone-800 transition-colors">
-                              <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
-                            </Link>
+                            <>
+                              <Link href="/admin/inventory" onClick={() => setIsAccountOpen(false)} className="flex items-center gap-3 px-5 py-3 text-sm text-accent font-medium hover:bg-cream dark:hover:bg-stone-800 transition-colors">
+                                <Package className="w-4 h-4" /> Inventory Management
+                              </Link>
+                              <Link href="/admin" onClick={() => setIsAccountOpen(false)} className="flex items-center gap-3 px-5 py-3 text-sm text-accent font-medium hover:bg-cream dark:hover:bg-stone-800 transition-colors">
+                                <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
+                              </Link>
+                            </>
                           )}
                         </>
                       ) : (
@@ -255,6 +269,14 @@ export default function Header() {
               <Link href="/corporate-gifting" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Corporate Gifting</Link>
               <Link href="/about" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>About</Link>
               <Link href="/contact" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+              {isAdmin && (
+                <Link href="/admin/inventory" className="block text-lg font-display text-accent" onClick={() => setIsMenuOpen(false)}>
+                  <span className="flex items-center gap-2">
+                    <Package className="w-5 h-5" />
+                    Inventory Management
+                  </span>
+                </Link>
+              )}
               {isAdmin && (
                 <Link href="/admin" className="block text-lg font-display text-accent" onClick={() => setIsMenuOpen(false)}>
                   <span className="flex items-center gap-2">

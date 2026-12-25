@@ -1,6 +1,7 @@
 import { supabaseServer } from '@/lib/supabaseClient';
 import { redirect } from 'next/navigation';
 import AdminPanelClient from './AdminPanelClient';
+import { ADMIN_EMAIL } from '@/lib/admin';
 
 export default async function AdminPage() {
   const supabase = supabaseServer();
@@ -12,8 +13,8 @@ export default async function AdminPage() {
     redirect('/');
   }
 
-  // Restrict admin access exclusively to vrajeshshah58@gmail.com
-  if (user.email !== 'vrajeshshah58@gmail.com') {
+  // Restrict admin access to the configured admin account
+  if (user.email !== ADMIN_EMAIL) {
     redirect('/');
   }
 

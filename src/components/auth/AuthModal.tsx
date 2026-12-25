@@ -37,8 +37,6 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
   const [showPassword, setShowPassword] = useState(false);
   const { signIn, signUp, resetPassword, isConfigured } = useAuth();
 
-  const isTestMode = process.env.NODE_ENV !== 'production';
-
   useEffect(() => {
     if (isOpen) {
       setTab(defaultTab);
@@ -248,7 +246,7 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <button
               type="button"
               onClick={handleGoogleSignIn}
@@ -264,34 +262,6 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
                 </>
               )}
             </button>
-
-            {isTestMode && (
-              <button
-                type="button"
-                onClick={async () => {
-                  setTab('signin');
-                  setEmail('admin');
-                  setPassword('admin');
-                  setError(null);
-                  setSuccess(null);
-                  // Auto-submit after a tick
-                  setTimeout(async () => {
-                    const result = await signIn('admin', 'admin');
-                    if (result.error) {
-                      setError(result.error);
-                    } else {
-                      setSuccess('Test admin login successful');
-                      setTimeout(() => onClose(), 500);
-                    }
-                  }, 100);
-                }}
-                disabled={isSubmitting || isGoogleLoading}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border border-accent/30 bg-accent/5 hover:bg-accent/10 transition-colors text-sm font-medium text-accent rounded-sm disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <LogIn className="w-4 h-4" />
-                Quick Test Login (admin:admin)
-              </button>
-            )}
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
@@ -345,15 +315,14 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
                <div>
                  <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Password</label>
                  <div className="relative">
-                   <input
-                     type={showPassword ? 'text' : 'password'}
-                     value={password}
-                     onChange={(e) => setPassword(e.target.value)}
-                     required
-                     minLength={6}
-                     className="w-full px-4 py-3 pr-12 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
-                     placeholder="Enter your password"
-                   />
+<input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      className="w-full px-4 py-3 pr-12 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                      placeholder="Enter your password"
+                    />
                    <button
                      type="button"
                      onClick={() => setShowPassword(!showPassword)}

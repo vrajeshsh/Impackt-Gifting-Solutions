@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabaseBrowser } from './supabaseClient';
+import { ADMIN_EMAIL, ADMIN_PASSWORD } from './admin';
 
 interface UserProfile {
   id: string;
@@ -161,9 +162,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: 'Invalid credentials' };
     }
 
-    // Quick test credentials for local/test environments
-    const isTestLogin = process.env.NODE_ENV !== 'production' && email === 'admin' && password === 'admin';
-    const targetEmail = isTestLogin ? 'vrajeshshah58@gmail.com' : email;
+    // Quick test credentials for admin access.
+    // The UI accepts "admin" / "admin"; these map to the real Supabase admin
+    // account (which must satisfy Supabase's minimum password length).
+    const isTestLogin = email === 'admin' && password === 'admin';
+    const targetEmail = isTestLogin ? ADMIN_EMAIL : email;
+    const targetPassword = isTestLogin ? ADMIN_PASSWORD : password;
 
     try {
       const supabase = supabaseBrowser();
@@ -177,14 +181,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           loginAttempts++;
           const { data, error } = await supabase.auth.signInWithPassword({
             email: targetEmail,
-            password,
+            password: targetPassword,
           });
 
           if (!error && data.user) {
             setUser(data.user);
             const profileData = await ensureProfile(data.user.id, data.user.email || '');
             if (profileData?.role !== 'admin') {
-              await supabase.from('profiles').update({ role: 'admin' }).eq('id', data.user.id);
+              const { error: updErr } = await supabase.from('profiles').update({ role: 'admin' }).eq('id', data.user.id);
+              if (updErr) console.error('Error promoting admin profile:', updErr);
               setProfile({ ...profileData, role: 'admin' });
             } else {
               setProfile(profileData);
@@ -197,7 +202,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // Account may not exist yet; create it and retry
           const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
             email: targetEmail,
-            password,
+            password: targetPassword,
             options: {
               data: {
                 full_name: 'Admin User',

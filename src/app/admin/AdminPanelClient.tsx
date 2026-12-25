@@ -29,7 +29,6 @@ const FALLBACK_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
 export default function AdminPanelClient({ user, profile }: { user: { id: string; email?: string }; profile: ProfileWithRole }) {
   // ==================== HOOKS FIRST ====================
-  const [isMounted, setIsMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
@@ -71,19 +70,6 @@ export default function AdminPanelClient({ user, profile }: { user: { id: string
 
   const router = useRouter();
   const { showToast } = useToast();
-
-  useEffect(() => { setIsMounted(true); }, []);
-
-  if (!isMounted) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-cream dark:bg-obsidian">
-        <div className="text-center">
-          <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-warm-gray dark:text-stone-400">Loading admin panel...</p>
-        </div>
-      </div>
-    );
-  }
 
   const fetchProducts = async () => {
     setProductsLoading(true);
