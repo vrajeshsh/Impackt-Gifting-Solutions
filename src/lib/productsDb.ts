@@ -51,30 +51,69 @@ export async function getCategories(): Promise<Category[]> {
 
   const supabase = supabaseBrowser();
   const { data, error } = await supabase
-    .from('products')
-    .select('category, image_url')
-    .not('category', 'is', null);
+    .from('categories')
+    .select('*')
+    .order('name', { ascending: true });
 
   if (error || !data || data.length === 0) {
     return localCategories;
   }
 
-  const categoryMap = new Map<string, { count: number; image: string }>();
+  return data.map((row) => ({
+    id: row.id,
+    name: row.name,
+    slug: row.slug,
+    description: row.description || '',
+    image: row.image || '',
+    productCount: row.product_count || 0,
+  }));
+}
+
+export async function getOccasions(): Promise<Category[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !key) {
+    return [
+      { id: '1', name: 'Birthday', slug: 'birthday', description: '', image: '', productCount: 0 },
+      { id: '2', name: 'Anniversary', slug: 'anniversary', description: '', image: '', productCount: 0 },
+      { id: '3', name: 'Festival', slug: 'festival', description: '', image: '', productCount: 0 },
+      { id: '4', name: 'Corporate', slug: 'corporate', description: '', image: '', productCount: 0 },
+      { id: '5', name: 'Wedding', slug: 'wedding', description: '', image: '', productCount: 0 },
+      { id: '6', name: 'Thank You', slug: 'thank-you', description: '', image: '', productCount: 0 },
+    ];
+  }
+
+  const supabase = supabaseBrowser();
+  const { data, error } = await supabase
+    .from('products')
+    .select('occasions')
+    .not('occasions', 'is', null);
+
+  if (error || !data || data.length === 0) {
+    return [
+      { id: '1', name: 'Birthday', slug: 'birthday', description: '', image: '', productCount: 0 },
+      { id: '2', name: 'Anniversary', slug: 'anniversary', description: '', image: '', productCount: 0 },
+      { id: '3', name: 'Festival', slug: 'festival', description: '', image: '', productCount: 0 },
+      { id: '4', name: 'Corporate', slug: 'corporate', description: '', image: '', productCount: 0 },
+      { id: '5', name: 'Wedding', slug: 'wedding', description: '', image: '', productCount: 0 },
+      { id: '6', name: 'Thank You', slug: 'thank-you', description: '', image: '', productCount: 0 },
+    ];
+  }
+
+  const occasionSet = new Set<string>();
   data.forEach((row) => {
-    if (!row.category) return;
-    const existing = categoryMap.get(row.category) || { count: 0, image: row.image_url || '' };
-    categoryMap.set(row.category, {
-      count: existing.count + 1,
-      image: existing.image || row.image_url || '',
-    });
+    if (Array.isArray(row.occasions)) {
+      row.occasions.forEach((occ: string) => occasionSet.add(occ));
+    }
   });
 
-  return Array.from(categoryMap.entries()).map(([name, info], index) => ({
+  return Array.from(occasionSet).map((name, index) => ({
     id: String(index + 1),
     name,
     slug: name.toLowerCase().replace(/ and /g, '-').replace(/ /g, '-'),
     description: '',
-    image: info.image || '',
-    productCount: info.count,
+    image: '',
+    productCount: 0,
   }));
 }

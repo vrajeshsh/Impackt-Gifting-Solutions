@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { X, LogIn, UserPlus, Loader2 } from 'lucide-react';
+import { X, LogIn, UserPlus, Loader2, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 
 function GoogleIcon() {
@@ -32,7 +32,12 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [resetMode, setResetMode] = useState(defaultTab === 'reset');
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const { signIn, signUp, resetPassword, isConfigured } = useAuth();
+
+  const isTestMode = process.env.NODE_ENV !== 'production';
 
   useEffect(() => {
     if (isOpen) {
@@ -76,6 +81,21 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
     setError(null);
     setSuccess(null);
     setIsSubmitting(true);
+
+    const emailErr = validateEmail(email);
+    const phoneErr = validatePhone(phoneNumber);
+    setEmailError(emailErr);
+    setPhoneError(phoneErr);
+    if (emailErr) {
+      setIsSubmitting(false);
+      return;
+    }
+
+    if (email === 'admin' && password !== 'admin') {
+      setError('Invalid test credentials');
+      setIsSubmitting(false);
+      return;
+    }
 
     if (resetMode) {
       const result = await resetPassword(email);
@@ -143,6 +163,21 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
     );
+  };
+
+  const validateEmail = (value: string) => {
+    if (!value) return 'Email is required';
+    if (value === 'admin') return null; // Allow admin test username
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(value)) return 'Invalid email format';
+    return null;
+  };
+
+  const validatePhone = (value: string) => {
+    if (!value) return null; // phone is optional
+    const phoneRegex = /^[0-9+\-\s()]{7,15}$/;
+    if (!phoneRegex.test(value)) return 'Phone must be 7-15 digits with + - ( ) and spaces';
+    return null;
   };
 
   return (
@@ -230,6 +265,34 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
               )}
             </button>
 
+            {isTestMode && (
+              <button
+                type="button"
+                onClick={async () => {
+                  setTab('signin');
+                  setEmail('admin');
+                  setPassword('admin');
+                  setError(null);
+                  setSuccess(null);
+                  // Auto-submit after a tick
+                  setTimeout(async () => {
+                    const result = await signIn('admin', 'admin');
+                    if (result.error) {
+                      setError(result.error);
+                    } else {
+                      setSuccess('Test admin login successful');
+                      setTimeout(() => onClose(), 500);
+                    }
+                  }, 100);
+                }}
+                disabled={isSubmitting || isGoogleLoading}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border border-accent/30 bg-accent/5 hover:bg-accent/10 transition-colors text-sm font-medium text-accent rounded-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <LogIn className="w-4 h-4" />
+                Quick Test Login (admin:admin)
+              </button>
+            )}
+
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-soft-beige/30 dark:border-stone-800"></div>
@@ -239,56 +302,69 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
               </div>
             </div>
 
-            {tab === 'signup' && (
-              <div>
-                <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Full Name</label>
-                <input
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  required
-                  className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
-                  placeholder="Enter your full name"
-                />
-              </div>
-            )}
-            <div>
-              <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Email</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
-                placeholder="Enter your email"
-              />
-            </div>
-            {tab === 'signup' && (
-              <div>
-                <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Phone Number</label>
-                <input
-                  type="tel"
-                  value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
-                  className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
-                  placeholder="+91 00000 00000"
-                />
-              </div>
-            )}
-            {!resetMode && (
-              <div>
-                <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Password</label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  minLength={6}
-                  className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
-                  placeholder="Enter your password"
-                />
-              </div>
-            )}
+             {tab === 'signup' && (
+               <div>
+                 <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Full Name</label>
+                 <input
+                   type="text"
+                   value={fullName}
+                   onChange={(e) => setFullName(e.target.value)}
+                   required
+                   className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                   placeholder="Enter your full name"
+                 />
+               </div>
+             )}
+             <div>
+               <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Email</label>
+               <input
+                 type="email"
+                 value={email}
+                 onChange={(e) => { setEmail(e.target.value); setEmailError(null); }}
+                 onBlur={() => setEmailError(validateEmail(email))}
+                 className={`w-full px-4 py-3 border bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${emailError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/50 dark:border-stone-700'}`}
+                 placeholder="Enter your email"
+               />
+               {emailError && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{emailError}</p>}
+             </div>
+             {tab === 'signup' && (
+               <div>
+                 <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Phone Number</label>
+                 <input
+                   type="tel"
+                   value={phoneNumber}
+                   onChange={(e) => { setPhoneNumber(e.target.value); setPhoneError(null); }}
+                   onBlur={() => setPhoneError(validatePhone(phoneNumber))}
+                   className={`w-full px-4 py-3 border bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${phoneError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/50 dark:border-stone-700'}`}
+                   placeholder="+91 00000 00000"
+                 />
+                 {phoneError && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{phoneError}</p>}
+               </div>
+             )}
+             {!resetMode && (
+               <div>
+                 <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Password</label>
+                 <div className="relative">
+                   <input
+                     type={showPassword ? 'text' : 'password'}
+                     value={password}
+                     onChange={(e) => setPassword(e.target.value)}
+                     required
+                     minLength={6}
+                     className="w-full px-4 py-3 pr-12 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                     placeholder="Enter your password"
+                   />
+                   <button
+                     type="button"
+                     onClick={() => setShowPassword(!showPassword)}
+                     className="absolute right-3 top-1/2 -translate-y-1/2 text-warm-gray dark:text-stone-400 hover:text-charcoal dark:hover:text-ivory transition-colors"
+                     aria-label={showPassword ? 'Hide password' : 'Show password'}
+                   >
+                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                   </button>
+                 </div>
+               </div>
+             )}
             {!resetMode && tab === 'signin' && (
               <div className="text-right">
                 <button

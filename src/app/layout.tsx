@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
+import { ToastProvider } from '@/components/ui/Toast';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CartDrawer from '@/components/cart/CartDrawer';
@@ -15,7 +16,6 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swa
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://impacktgifting.com'),
   title: {
     default: 'Impackt Gifting Solutions | Premium Gifts for Every Occasion',
     template: '%s | Impackt Gifting',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://impacktgifting.com',
+    url: 'https://impacktgifting.netlify.app',
     siteName: 'Impackt Gifting Solutions',
     title: 'Impackt Gifting Solutions | Premium Gifts for Every Occasion',
     description: 'Discover premium corporate gifting, personalized gifts, and luxury employee gifts. Custom branding, bulk orders, and curated hampers for every occasion.',
@@ -62,11 +62,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AuthProvider>
             <CartProvider>
               <WishlistProvider>
-                <Header />
-                <main className="pt-16 md:pt-24">{children}</main>
-                <Footer />
-                <CartDrawer />
-                <GlobalImageErrorHandler />
+                <ToastProvider>
+                  <Header />
+                  <main className="pt-16 md:pt-24">{children}</main>
+                  <Footer />
+                  <CartDrawer />
+                  <GlobalImageErrorHandler />
+                </ToastProvider>
               </WishlistProvider>
             </CartProvider>
           </AuthProvider>

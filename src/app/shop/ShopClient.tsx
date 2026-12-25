@@ -2,8 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { products as localProducts, occasions, priceRanges, categories } from '@/data/products';
-import { getProducts } from '@/lib/productsDb';
+import { useProducts, useCategories, useOccasions, PRICE_RANGES } from '@/hooks/useShopData';
 import ProductGrid from '@/components/products/ProductGrid';
 import ProductFilters from '@/components/products/ProductFilters';
 import { SlidersHorizontal, X, Search } from 'lucide-react';
@@ -11,38 +10,37 @@ import { Product } from '@/types';
 
 export default function ShopClient() {
   const searchParams = useSearchParams();
+  const { products, loading } = useProducts();
+  const { categories } = useCategories();
+  const { occasions } = useOccasions();
+
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>(searchParams.get('category') || undefined);
   const [selectedOccasion, setSelectedOccasion] = useState<string | undefined>(undefined);
   const [selectedPriceRange, setSelectedPriceRange] = useState<string | undefined>(undefined);
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
-  const [products, setProducts] = useState<Product[]>(localProducts);
-
-  useEffect(() => {
-    getProducts().then(setProducts);
-  }, []);
 
   useEffect(() => {
     const categoryParam = searchParams.get('category');
     if (categoryParam !== null) {
-      const validCategory = categories.find(c => c.slug === categoryParam);
+      const validCategory = categories.find((c) => c.slug === categoryParam);
       setSelectedCategory(validCategory ? categoryParam : undefined);
     } else {
       setSelectedCategory(undefined);
     }
-  }, [searchParams]);
+  }, [searchParams, categories]);
 
   const filtered = useMemo(() => {
     return products.filter((product) => {
       if (selectedCategory && product.category.toLowerCase().replace(/ and /g, '-').replace(/ /g, '-') !== selectedCategory) return false;
       if (selectedOccasion && !product.occasions.includes(selectedOccasion)) return false;
       if (selectedPriceRange) {
-        const range = priceRanges.find((r) => r.id === selectedPriceRange);
+        const range = PRICE_RANGES.find((r) => r.id === selectedPriceRange);
         if (range && (product.inrPrice < range.min || product.inrPrice >= range.max)) return false;
       }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const searchText = `${product.name} ${product.description} ${product.category} ${product.subcategory} ${product.tags.join(' ')} ${product.occasions.join(' ')}`.toLowerCase();
+        const searchText = `${product.name} ${product.description} ${product.category} ${product.subcategory} ${product.sku || ''} ${product.tags.join(' ')} ${product.occasions.join(' ')}`.toLowerCase();
         if (!searchText.includes(q)) return false;
       }
       return true;
@@ -85,7 +83,7 @@ export default function ShopClient() {
               {showFilters ? 'Hide' : 'Filters'}
             </button>
             <span className="text-warm-gray dark:text-stone-400 text-sm font-light">
-              {filtered.length} {filtered.length === 1 ? 'product' : 'products'}
+              {loading ? 'Loading...' : `${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}`}
             </span>
           </div>
 
@@ -122,12 +120,15 @@ export default function ShopClient() {
                 onCategoryChange={setSelectedCategory}
                 onOccasionChange={setSelectedOccasion}
                 onPriceRangeChange={setSelectedPriceRange}
+                categories={categories}
+                occasions={occasions}
+                priceRanges={PRICE_RANGES}
               />
             </div>
           </aside>
 
           <div className="flex-1">
-            <ProductGrid products={filtered} />
+            <ProductGrid products={filtered} loading={loading} />
           </div>
         </div>
       </div>

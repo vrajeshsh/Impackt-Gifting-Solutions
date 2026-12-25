@@ -2,10 +2,12 @@ export interface Product {
   id: string;
   name: string;
   slug: string;
+  sku?: string;
   description: string;
   price: number;
   inrPrice: number;
   discount?: number;
+  discount_price?: number;
   originalPrice?: number;
   category: string;
   subcategory: string;

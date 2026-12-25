@@ -1,0 +1,102 @@
+[   11028ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:38559
+[  556151ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:186
+[  557299ms] [ERROR] ./src/app/admin/AdminPanelClient.tsx
+Error: 
+  x await isn't allowed in non-async function
+     ,-[C:\Users\God\OneDrive\Desktop\Impackt Gifting Solutions\src\app\admin\AdminPanelClient.tsx:170:1]
+ 170 |       </div>
+ 171 |     );
+ 172 |   }
+ 173 |         const { data: profileData } = await supabase
+     :                                             ^^^^^^^^
+ 174 |           .from('profiles')
+ 175 |           .select('role')
+ 175 |           .eq('id', currentUser.id)
+     `----
+
+  x Expected a semicolon
+     ,-[C:\Users\God\OneDrive\Desktop\Impackt Gifting Solutions\src\app\admin\AdminPanelClient.tsx:179:1]
+ 179 |           router.replace('/');
+ 180 |           return;
+ 181 |         }
+ 182 |       } catch (e) {
+     :         ^^^^^
+ 183 |         console.error('Admin auth check failed:', e);
+ 184 |         router.replace('/');
+ 184 |       } finally {
+     `----
+
+  x Expression expected
+     ,-[C:\Users\God\OneDrive\Desktop\Impackt Gifting Solutions\src\app\admin\AdminPanelClient.tsx:185:1]
+ 185 |       } finally {
+ 186 |         if (!cancelled) setAuthorizing(false);
+ 187 |       }
+ 188 |     };
+     :     ^
+ 189 |     verify();
+ 190 |     return () => { cancelled = true; };
+ 190 |   }, [router]);
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/admin/AdminPanelClient.tsx @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[  600140ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:186
+[  600538ms] [ERROR] ./src/app/admin/AdminPanelClient.tsx
+Error: 
+  x await isn't allowed in non-async function
+     ,-[C:\Users\God\OneDrive\Desktop\Impackt Gifting Solutions\src\app\admin\AdminPanelClient.tsx:170:1]
+ 170 |       </div>
+ 171 |     );
+ 172 |   }
+ 173 |         const { data: profileData } = await supabase
+     :                                             ^^^^^^^^
+ 174 |           .from('profiles')
+ 175 |           .select('role')
+ 175 |           .eq('id', currentUser.id)
+     `----
+
+  x Expected a semicolon
+     ,-[C:\Users\God\OneDrive\Desktop\Impackt Gifting Solutions\src\app\admin\AdminPanelClient.tsx:179:1]
+ 179 |           router.replace('/');
+ 180 |           return;
+ 181 |         }
+ 182 |       } catch (e) {
+     :         ^^^^^
+ 183 |         console.error('Admin auth check failed:', e);
+ 184 |         router.replace('/');
+ 184 |       } finally {
+     `----
+
+  x Expression expected
+     ,-[C:\Users\God\OneDrive\Desktop\Impackt Gifting Solutions\src\app\admin\AdminPanelClient.tsx:185:1]
+ 185 |       } finally {
+ 186 |         if (!cancelled) setAuthorizing(false);
+ 187 |       }
+ 188 |     };
+     :     ^
+ 189 |     verify();
+ 190 |     return () => { cancelled = true; };
+ 190 |   }, [router]);
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/admin/AdminPanelClient.tsx @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[  682083ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:186
+[  683041ms] [LOG] [Fast Refresh] done in 959ms @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:43
+[  683189ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:186
+[  683369ms] [LOG] [Fast Refresh] done in 179ms @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:43
+[  683629ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:186
+[  685949ms] [LOG] [Fast Refresh] done in 2321ms @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:43
+[  686430ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3002/_next/static/css/app/layout.css:0
+[  686478ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3002/?_rsc=1p60s:0
+[  686513ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3002/?_rsc=1p60s:0
+[  686579ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3002/:0
+[  686977ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ webpack-internal:///./node_modules/react-dom/cjs/react-dom.development.js:29889
+[  687071ms] [LOG] [HMR] connected @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:38
+[  687086ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3002/favicon.ico:0

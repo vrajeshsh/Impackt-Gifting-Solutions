@@ -1,0 +1,11 @@
+[     298ms] [ERROR] Error: Minified React error #310; visit https://react.dev/errors/310 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at rF (http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:41399)
+    at Object.lt [as useMemo] (http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:46689)
+    at t.useMemo (http://localhost:3001/_next/static/chunks/117-17ae6858b06a1a7f.js:2:31809)
+    at D (http://localhost:3001/_next/static/chunks/117-17ae6858b06a1a7f.js:1:11427)
+    at rE (http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:40341)
+    at l$ (http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:59316)
+    at iZ (http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:117923)
+    at ia (http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:95162)
+    at http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:94984
+    at il (http://localhost:3001/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:94991) @ http://localhost:3001/_next/static/chunks/117-17ae6858b06a1a7f.js:0

@@ -2,3 +2,13 @@ node_modules
 
 # Local Netlify folder
 .netlify
+
+# Next.js build output
+.next
+
+# Environment files
+.env*
+!.env.example
+*.pem
+*.key
+*.json.secret

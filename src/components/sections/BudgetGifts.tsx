@@ -1,15 +1,16 @@
 'use client';
 
-import { products } from '@/data/products';
+import { useProducts } from '@/hooks/useShopData';
 import ProductCard from '@/components/products/ProductCard';
 import Link from 'next/link';
 
 export default function BudgetGifts() {
+  const { products, loading } = useProducts();
   const budgetProducts = products
     .filter((p) => p.inrPrice <= 250)
     .slice(0, 8);
 
-  if (budgetProducts.length === 0) return null;
+  if (!loading && budgetProducts.length === 0) return null;
 
   return (
     <section className="section-padding bg-cream/30 dark:bg-stone-900/30 transition-colors duration-300">
@@ -29,9 +30,6 @@ export default function BudgetGifts() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
           {budgetProducts.map((product) => (
             <div key={product.id} className="relative">
-              <span className="absolute top-2 left-2 z-10 bg-accent text-ivory text-xs px-2 py-1 font-medium">
-                Under ₹250
-              </span>
               <ProductCard product={product} />
             </div>
           ))}

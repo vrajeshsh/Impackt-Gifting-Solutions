@@ -1,0 +1,10 @@
+[    5209ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0
+[    6225ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://images.unsplash.com/photo-1585336261022-680e295c3f31?w=1920&h=1080&fit=crop&auto=format:0
+[    7243ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0
+[    8263ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ http://localhost:3004/favicon.png:0
+[    9270ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0
+[   12000ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0
+[   12001ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0
+[   14016ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0
+[   16684ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0
+[   19984ms] [ERROR] Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=*&order=created_at.desc:0

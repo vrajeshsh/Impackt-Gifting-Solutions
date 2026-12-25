@@ -1,9 +1,35 @@
 'use client';
 
-import { categories } from '@/data/products';
 import Link from 'next/link';
+import { useCategories } from '@/hooks/useShopData';
 
 export default function CategoryShowcase() {
+  const { categories, loading } = useCategories();
+
+  if (loading) {
+    return (
+      <section className="section-padding bg-ivory dark:bg-obsidian transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <p className="text-accent text-sm font-medium uppercase tracking-[0.3em] mb-4">
+              Collections
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-charcoal dark:text-ivory mb-6">
+              Shop by Category
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="animate-pulse">
+                <div className="aspect-[3/4] bg-cream dark:bg-stone-800 rounded-sm" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="section-padding bg-ivory dark:bg-obsidian transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6">

@@ -1,0 +1,215 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - generic [ref=f7e4]:
+      - generic [ref=f7e5]:
+        - button "Toggle menu" [ref=f7e6] [cursor=pointer]
+        - link [ref=f7e8] [cursor=pointer]:
+          - /url: /
+          - img "Impackt Gifting Solutions" [ref=f7e9]
+      - generic [ref=f7e10]:
+        - button "Search" [ref=f7e11] [cursor=pointer]
+        - button "Account" [ref=f7e16] [cursor=pointer]
+        - button "Cart" [ref=f7e20] [cursor=pointer]
+  - main [ref=f7e24]:
+    - generic [ref=f7e25]:
+      - generic [ref=f7e26]:
+        - generic [ref=f7e27]:
+          - img "Festive & Seasonal Gifting" [ref=f7e28]
+          - generic [ref=f7e32]:
+            - paragraph [ref=f7e33]: Up to 40% Off on Curated Hampers
+            - heading "Festive & Seasonal Gifting" [level=1] [ref=f7e34]
+            - link "Shop Festive Sale" [ref=f7e36] [cursor=pointer]:
+              - /url: /shop?occasion=festival
+        - generic [ref=f7e37]:
+          - img "Custom Corporate Gifting" [ref=f7e38]
+          - generic [ref=f7e42]:
+            - paragraph [ref=f7e43]: Bulk Branding & Custom Logo Printing Available
+            - text: Custom Corporate Gifting
+            - link "Get Bulk Quote" [ref=f7e45] [cursor=pointer]:
+              - /url: /corporate-gifting
+        - generic [ref=f7e46]:
+          - img "Premium Executive Collections" [ref=f7e47]
+          - generic [ref=f7e51]:
+            - paragraph [ref=f7e52]: Handcrafted Leather & Eco-friendly Desk Essentials
+            - text: Premium Executive Collections
+            - link "Explore Premium" [ref=f7e54] [cursor=pointer]:
+              - /url: /shop?category=promotional-gifting
+        - button "Previous slide" [ref=f7e55] [cursor=pointer]
+        - button "Next slide" [ref=f7e58] [cursor=pointer]
+        - generic [ref=f7e61]:
+          - button "Go to slide 1" [ref=f7e62] [cursor=pointer]
+          - button "Go to slide 2" [ref=f7e63] [cursor=pointer]
+          - button "Go to slide 3" [ref=f7e64] [cursor=pointer]
+      - generic [ref=f7e66]:
+        - generic [ref=f7e67]:
+          - paragraph [ref=f7e68]: Not sure what to gift?
+          - heading "Find the Perfect Gift" [level=2] [ref=f7e69]
+          - paragraph [ref=f7e70]: Tell us who you are gifting to and we will handpick the best options for you.
+        - generic [ref=f7e72]:
+          - generic [ref=f7e73]:
+            - generic [ref=f7e74]: Select Recipient
+            - combobox [ref=f7e75]:
+              - option "Who are you gifting?" [selected]
+              - option "Client"
+              - option "Employee"
+              - option "Friend"
+              - option "Family"
+          - generic [ref=f7e76]:
+            - generic [ref=f7e77]: Occasion
+            - combobox [ref=f7e78]:
+              - option "Select occasion" [selected]
+              - option "Birthday"
+              - option "Corporate / Employee Gifting"
+              - option "Festivals"
+              - option "Celebrations"
+              - option "Thank You"
+          - generic [ref=f7e79]:
+            - generic [ref=f7e80]: Budget Range
+            - combobox [ref=f7e81]:
+              - option "Select budget" [selected]
+              - option "Under ₹500"
+              - option "₹500 – ₹1,000"
+              - option "₹1,000 – ₹2,500"
+              - option "₹2,500 – ₹5,000"
+              - option "₹5,000+"
+          - button "Find Perfect Gift" [ref=f7e83] [cursor=pointer]
+      - generic [ref=f7e89]:
+        - paragraph [ref=f7e90]: Collections
+        - heading "Shop by Category" [level=2] [ref=f7e91]
+      - generic [ref=f7e110]:
+        - generic [ref=f7e112]:
+          - paragraph [ref=f7e113]: Most Loved
+          - heading "Best Sellers" [level=2] [ref=f7e114]
+        - link "View All Products" [ref=f7e116] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=f7e118]:
+        - generic [ref=f7e119]:
+          - generic [ref=f7e120]:
+            - paragraph [ref=f7e121]: Limited Time
+            - heading "Flash Sale" [level=2] [ref=f7e122]
+            - paragraph [ref=f7e123]: Grab exclusive deals before they are gone. While stocks last.
+          - generic [ref=f7e128]:
+            - generic [ref=f7e129]: "05"
+            - generic [ref=f7e130]: ":"
+            - generic [ref=f7e131]: "22"
+            - generic [ref=f7e132]: ":"
+            - generic [ref=f7e133]: "18"
+        - link "View All Deals" [ref=f7e135] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=f7e137]:
+        - generic [ref=f7e138]:
+          - paragraph [ref=f7e139]: Value Picks
+          - heading "Pocket-Friendly Gifts (Under ₹250)" [level=2] [ref=f7e140]
+          - paragraph [ref=f7e141]: Thoughtful gifts that fit every budget. Perfect for corporate bulk orders and personal gifting alike.
+        - link "View All Budget Gifts" [ref=f7e143] [cursor=pointer]:
+          - /url: /shop?price=under-250
+      - generic [ref=f7e145]:
+        - generic [ref=f7e147]:
+          - paragraph [ref=f7e148]: Just Arrived
+          - heading "New Arrivals" [level=2] [ref=f7e149]
+        - link "View All Products" [ref=f7e151] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=f7e153]:
+        - generic [ref=f7e154]:
+          - paragraph [ref=f7e155]: Moments
+          - heading "Shop by Occasion" [level=2] [ref=f7e156]
+          - paragraph [ref=f7e157]: Find the perfect gift for every moment
+        - generic [ref=f7e158]:
+          - link [ref=f7e159] [cursor=pointer]:
+            - /url: /shop?occasion=birthday
+            - heading "Birthday" [level=3] [ref=f7e165]
+            - paragraph [ref=f7e166]: Make their day special
+          - link [ref=f7e167] [cursor=pointer]:
+            - /url: /shop?occasion=corporate
+            - heading "Corporate / Employee Gifting" [level=3] [ref=f7e172]
+            - paragraph [ref=f7e173]: Appreciate your team
+          - link [ref=f7e174] [cursor=pointer]:
+            - /url: /shop?occasion=festival
+            - heading "Festivals" [level=3] [ref=f7e182]
+            - paragraph [ref=f7e183]: Diwali, Rakhi and more
+          - link [ref=f7e184] [cursor=pointer]:
+            - /url: /shop?occasion=celebrations
+            - heading "Celebrations" [level=3] [ref=f7e188]
+            - paragraph [ref=f7e189]: Milestones and achievements
+          - link [ref=f7e190] [cursor=pointer]:
+            - /url: /shop?occasion=thank-you
+            - heading "Thank You" [level=3] [ref=f7e194]
+            - paragraph [ref=f7e195]: Show appreciation
+      - generic [ref=f7e198]:
+        - generic [ref=f7e199]:
+          - heading "Pan-India Express Shipping" [level=3] [ref=f7e206]
+          - paragraph [ref=f7e207]: Free delivery on orders above ₹999
+        - generic [ref=f7e208]:
+          - heading "Free Custom Logo Printing" [level=3] [ref=f7e214]
+          - paragraph [ref=f7e215]: On bulk orders of 25+ units
+        - generic [ref=f7e216]:
+          - heading "100% Secure Checkout" [level=3] [ref=f7e221]
+          - paragraph [ref=f7e222]: SSL encrypted payments
+        - generic [ref=f7e223]:
+          - heading "4.9/5 Rating" [level=3] [ref=f7e227]
+          - paragraph [ref=f7e228]: Over 50,000+ gifts delivered
+      - generic [ref=f7e231]:
+        - generic [ref=f7e232]:
+          - paragraph [ref=f7e233]: For Enterprises
+          - heading "Planning Gifting for Your Enterprise Team?" [level=2] [ref=f7e234]
+          - paragraph [ref=f7e235]: Get custom branding, bulk pricing, and dedicated support for your corporate gifting needs.
+        - button "Get Quick Quote" [ref=f7e236] [cursor=pointer]
+      - generic [ref=f7e241]:
+        - paragraph [ref=f7e242]: Stay Connected
+        - heading "Stay Inspired" [level=2] [ref=f7e243]
+        - paragraph [ref=f7e244]: Subscribe for curated gifting ideas, new arrivals, and exclusive offers.
+        - generic [ref=f7e245]:
+          - textbox "Enter your email" [ref=f7e246]
+          - button "Subscribe" [ref=f7e247] [cursor=pointer]
+  - contentinfo [ref=f7e248]:
+    - generic [ref=f7e249]:
+      - generic [ref=f7e250]:
+        - generic [ref=f7e251]:
+          - link [ref=f7e252] [cursor=pointer]:
+            - /url: /
+            - img "Impackt Gifting Solutions" [ref=f7e253]
+          - paragraph [ref=f7e254]: Thoughtfully curated gifts for life's special moments, celebrations, and the people who matter.
+          - generic [ref=f7e255]:
+            - link "Facebook" [ref=f7e256] [cursor=pointer]:
+              - /url: https://www.facebook.com/impacktgiftingsolutions
+            - link "Instagram" [ref=f7e259] [cursor=pointer]:
+              - /url: https://www.instagram.com/impacktgiftingsolutions/
+            - link "LinkedIn" [ref=f7e262] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/impackt-gifting-solutions
+        - generic [ref=f7e265]:
+          - heading "Browse" [level=4] [ref=f7e266]
+          - list [ref=f7e267]:
+            - listitem [ref=f7e268]:
+              - link "All Products" [ref=f7e269] [cursor=pointer]:
+                - /url: /shop
+            - listitem [ref=f7e270]:
+              - paragraph [ref=f7e271]: Categories
+            - listitem [ref=f7e272]:
+              - link "Drinkware" [ref=f7e273] [cursor=pointer]:
+                - /url: /shop?category=drinkware
+            - listitem [ref=f7e274]:
+              - link "Bags" [ref=f7e275] [cursor=pointer]:
+                - /url: /shop?category=bags
+            - listitem [ref=f7e276]:
+              - link "Electronics" [ref=f7e277] [cursor=pointer]:
+                - /url: /shop?category=electronics-tech
+            - listitem [ref=f7e278]:
+              - link "Promotional Gifting" [ref=f7e279] [cursor=pointer]:
+                - /url: /shop?category=promotional-gifting
+        - generic [ref=f7e280]:
+          - heading "Contact" [level=4] [ref=f7e281]
+          - list [ref=f7e282]:
+            - listitem [ref=f7e283]: 19A, Ram Mohan Dutta Rd, Sreepally, Bhowanipore, Kolkata, West Bengal 700020
+            - listitem [ref=f7e284]:
+              - link "+91 73372 88823" [ref=f7e285] [cursor=pointer]:
+                - /url: tel:+91 73372 88823
+            - listitem [ref=f7e286]:
+              - link "info@impacktgifting.com" [ref=f7e287] [cursor=pointer]:
+                - /url: mailto:info@impacktgifting.com
+      - generic [ref=f7e288]:
+        - paragraph [ref=f7e289]: © 2026 Impackt Gifting Solutions. All rights reserved.
+        - generic [ref=f7e290]:
+          - link "Privacy Policy" [ref=f7e291] [cursor=pointer]:
+            - /url: /privacy-policy
+          - link "Terms and Conditions" [ref=f7e292] [cursor=pointer]:
+            - /url: /terms-and-conditions

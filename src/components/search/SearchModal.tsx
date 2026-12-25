@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Search, X } from 'lucide-react';
-import { products } from '@/data/products';
+import { useProducts } from '@/hooks/useShopData';
 import { FALLBACK_IMAGE } from '@/lib/theme-context';
 
 interface SearchModalProps {
@@ -14,7 +14,7 @@ interface SearchModalProps {
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
-  const [results, setResults] = useState(products);
+  const { products, loading } = useProducts();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [imgError, setImgError] = useState<Record<string, boolean>>({});
@@ -27,7 +27,6 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     }
     if (!isOpen) {
       setQuery('');
-      setResults(products);
       setSuggestions([]);
     }
   }, [isOpen]);
@@ -36,10 +35,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     if (query.trim().length > 0) {
       const q = query.toLowerCase();
       const filtered = products.filter((p) => {
-        const searchText = `${p.name} ${p.description} ${p.category} ${p.subcategory} ${p.tags.join(' ')} ${p.occasions.join(' ')}`.toLowerCase();
+        const searchText = `${p.name} ${p.description} ${p.category} ${p.subcategory} ${p.sku || ''} ${p.tags.join(' ')} ${p.occasions.join(' ')}`.toLowerCase();
         return searchText.includes(q);
       });
-      setResults(filtered);
 
       const uniqueSuggestions = new Set<string>();
       filtered.forEach((p) => {
@@ -50,10 +48,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       });
       setSuggestions(Array.from(uniqueSuggestions).slice(0, 6));
     } else {
-      setResults(products);
       setSuggestions([]);
     }
-  }, [query]);
+  }, [query, products]);
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -77,6 +74,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       window.location.href = `/shop?search=${encodeURIComponent(query.trim())}`;
     }
   };
+
+  const filtered = query.trim().length > 0
+    ? products.filter((p) => {
+        const q = query.toLowerCase();
+        const searchText = `${p.name} ${p.description} ${p.category} ${p.subcategory} ${p.sku || ''} ${p.tags.join(' ')} ${p.occasions.join(' ')}`.toLowerCase();
+        return searchText.includes(q);
+      })
+    : products;
 
   return (
     <div className="fixed inset-0 z-[60] bg-charcoal/40 dark:bg-black/60 backdrop-blur-sm" onClick={onClose}>
@@ -118,14 +123,26 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         <div className="max-h-80 overflow-y-auto p-4">
           {query.trim().length > 0 && (
             <p className="text-xs text-warm-gray dark:text-stone-400 uppercase tracking-wider mb-3">
-              {results.length} {results.length === 1 ? 'result' : 'results'} for "{query}"
+              {filtered.length} {filtered.length === 1 ? 'result' : 'results'} for "{query}"
             </p>
           )}
-          {results.length === 0 ? (
+          {loading ? (
+            <div className="space-y-3">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="flex items-center gap-4 p-3">
+                  <div className="w-12 h-12 bg-cream dark:bg-stone-800 rounded animate-pulse" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 bg-cream dark:bg-stone-800 rounded w-3/4 animate-pulse" />
+                    <div className="h-3 bg-cream dark:bg-stone-800 rounded w-1/2 animate-pulse" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
             <p className="text-warm-gray dark:text-stone-400 text-sm py-8 text-center">No products found. Try a different search term.</p>
           ) : (
             <div className="space-y-3">
-              {results.slice(0, 6).map((product) => (
+              {filtered.slice(0, 6).map((product) => (
                 <Link
                   key={product.id}
                   href={`/shop/${product.slug}`}
@@ -147,13 +164,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   <span className="text-sm font-medium text-charcoal dark:text-ivory flex-shrink-0">₹{product.inrPrice.toLocaleString('en-IN')}</span>
                 </Link>
               ))}
-              {results.length > 6 && (
+              {filtered.length > 6 && (
                 <Link
                   href={`/shop?search=${encodeURIComponent(query.trim())}`}
                   onClick={onClose}
                   className="block text-center text-sm text-accent hover:text-charcoal dark:hover:text-ivory transition-colors py-3"
                 >
-                  View all {results.length} results
+                  View all {filtered.length} results
                 </Link>
               )}
             </div>

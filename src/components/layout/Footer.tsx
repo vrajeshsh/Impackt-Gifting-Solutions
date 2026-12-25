@@ -53,16 +53,17 @@ export default function Footer() {
             </div>
           </div>
           
-          <div className="md:col-span-3">
-            <h4 className="font-display text-lg mb-6 text-ivory dark:text-ivory">Shop</h4>
-            <ul className="space-y-3">
-              <li><Link href="/shop" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light">All Products</Link></li>
-              <li><Link href="/shop?category=drinkware" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light">Drinkware</Link></li>
-              <li><Link href="/shop?category=bags" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light">Bags</Link></li>
-              <li><Link href="/shop?category=electronics-tech" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light">Electronics</Link></li>
-              <li><Link href="/shop?category=promotional-gifting" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light">Promotional Gifting</Link></li>
-            </ul>
-          </div>
+           <div className="md:col-span-3">
+             <h4 className="font-display text-lg mb-6 text-ivory dark:text-ivory">Browse</h4>
+             <ul className="space-y-3">
+               <li><Link href="/shop" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light">All Products</Link></li>
+               <li><p className="text-xs text-ivory/40 dark:text-stone-500 uppercase tracking-wider mb-2">Categories</p></li>
+               <li><Link href="/shop?category=drinkware" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light pl-2">Drinkware</Link></li>
+               <li><Link href="/shop?category=bags" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light pl-2">Bags</Link></li>
+               <li><Link href="/shop?category=electronics-tech" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light pl-2">Electronics</Link></li>
+               <li><Link href="/shop?category=promotional-gifting" className="text-ivory/60 dark:text-stone-400 hover:text-ivory dark:hover:text-ivory transition-colors text-sm font-light pl-2">Promotional Gifting</Link></li>
+             </ul>
+           </div>
           
           <div className="md:col-span-3">
             <h4 className="font-display text-lg mb-6 text-ivory dark:text-ivory">Contact</h4>

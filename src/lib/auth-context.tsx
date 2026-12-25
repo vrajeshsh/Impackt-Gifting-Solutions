@@ -8,6 +8,7 @@ interface UserProfile {
   full_name: string | null;
   email: string;
   phone_number: string | null;
+  role: 'customer' | 'admin';
 }
 
 interface AuthContextType {
@@ -47,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const supabase = supabaseBrowser();
     const { data, error } = await supabase
       .from('profiles')
-      .select('full_name, phone_number, email')
+      .select('full_name, phone_number, email, role')
       .eq('id', userId)
       .maybeSingle();
 
@@ -57,6 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       full_name: data.full_name,
       email: data.email,
       phone_number: data.phone_number,
+      role: data.role || 'customer',
     } as UserProfile;
   };
 
@@ -72,16 +74,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         email,
         full_name: fullName || null,
         phone_number: phoneNumber || null,
+        role: 'customer',
       })
-      .select('full_name, phone_number, email')
+      .select('full_name, phone_number, email, role')
       .single();
 
-    if (error || !data) return null;
+    if (error || !data) {
+      console.error('Failed to create profile:', error);
+      // Return a minimal profile so callers don't have to handle null
+      return {
+        id: userId,
+        full_name: fullName || null,
+        email,
+        phone_number: phoneNumber || null,
+        role: 'customer',
+      } as UserProfile;
+    }
     return {
       id: userId,
       full_name: data.full_name,
       email: data.email,
       phone_number: data.phone_number,
+      role: data.role || 'customer',
     } as UserProfile;
   };
 
@@ -141,10 +155,105 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: 'Database connection missing - Check .env.local' };
     }
 
+    // Reject admin username with wrong password early
+    if (email === 'admin' && password !== 'admin') {
+      setError('Invalid credentials');
+      return { error: 'Invalid credentials' };
+    }
+
+    // Quick test credentials for local/test environments
+    const isTestLogin = process.env.NODE_ENV !== 'production' && email === 'admin' && password === 'admin';
+    const targetEmail = isTestLogin ? 'vrajeshshah58@gmail.com' : email;
+
     try {
       const supabase = supabaseBrowser();
+
+      if (isTestLogin) {
+        // Test login: ensure admin account exists, then sign in
+        let loginAttempts = 0;
+        const maxAttempts = 3;
+
+        while (loginAttempts < maxAttempts) {
+          loginAttempts++;
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: targetEmail,
+            password,
+          });
+
+          if (!error && data.user) {
+            setUser(data.user);
+            const profileData = await ensureProfile(data.user.id, data.user.email || '');
+            if (profileData?.role !== 'admin') {
+              await supabase.from('profiles').update({ role: 'admin' }).eq('id', data.user.id);
+              setProfile({ ...profileData, role: 'admin' });
+            } else {
+              setProfile(profileData);
+            }
+            return { error: null };
+          }
+
+          if (loginAttempts >= maxAttempts) break;
+
+          // Account may not exist yet; create it and retry
+          const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
+            email: targetEmail,
+            password,
+            options: {
+              data: {
+                full_name: 'Admin User',
+                phone_number: '+91 00000 00000',
+              },
+            },
+          });
+
+          if (signUpError) {
+            // If user already exists, try signing in one more time
+            if (signUpError.message?.includes('User already registered') || signUpError.message?.includes('already registered')) {
+              await new Promise((resolve) => setTimeout(resolve, 500));
+              continue;
+            }
+            setError(`Test account setup failed: ${signUpError.message}`);
+            return { error: signUpError.message };
+          }
+
+          if (signUpData.user) {
+            const { error: profileUpsertError } = await supabase.from('profiles').upsert({
+              id: signUpData.user.id,
+              email: targetEmail,
+              full_name: 'Admin User',
+              phone_number: '+91 00000 00000',
+              role: 'admin',
+            });
+
+            if (profileUpsertError) {
+              console.error('Error creating admin profile:', profileUpsertError);
+            }
+
+            // If signUp returned a session, use it directly
+            if (signUpData.session) {
+              setUser(signUpData.user);
+              setProfile({
+                id: signUpData.user.id,
+                email: targetEmail,
+                full_name: 'Admin User',
+                phone_number: '+91 00000 00000',
+                role: 'admin',
+              });
+              return { error: null };
+            }
+
+            // Small delay before retry to allow backend propagation
+            await new Promise((resolve) => setTimeout(resolve, 500));
+          }
+        }
+
+        setError('Test admin login failed after multiple attempts. Please try again.');
+        return { error: 'Login failed after account creation' };
+      }
+
+      // Normal email/password login
       const { data, error } = await supabase.auth.signInWithPassword({
-        email,
+        email: targetEmail,
         password,
       });
 
@@ -192,12 +301,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       if (data.user) {
-        await supabase.from('profiles').insert({
+        const { error: profileError } = await supabase.from('profiles').insert({
           id: data.user.id,
           email,
           full_name: fullName,
           phone_number: phoneNumber,
         });
+
+        if (profileError) {
+          console.error('Error creating profile:', profileError);
+          // Continue anyway - profile might be created by ensureProfile later
+        }
 
         setUser(data.user);
         setProfile({
@@ -205,6 +319,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           full_name: fullName,
           email,
           phone_number: phoneNumber,
+          role: 'customer',
         });
       }
       return { error: null };

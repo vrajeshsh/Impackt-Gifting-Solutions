@@ -1,0 +1,13 @@
+[     512ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     570ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     634ms] [ERROR] Error: Minified React error #310; visit https://react.dev/errors/310 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at rF (https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:41399)
+    at Object.lt [as useMemo] (https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:46689)
+    at t.useMemo (https://impacktgifting.netlify.app/_next/static/chunks/117-17ae6858b06a1a7f.js:2:31809)
+    at D (https://impacktgifting.netlify.app/_next/static/chunks/117-17ae6858b06a1a7f.js:1:11427)
+    at rE (https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:40341)
+    at l$ (https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:59316)
+    at iZ (https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:117923)
+    at ia (https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:95162)
+    at https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:94984
+    at il (https://impacktgifting.netlify.app/_next/static/chunks/fd9d1056-2a00d09cb9d99b82.js:1:94991) @ https://impacktgifting.netlify.app/_next/static/chunks/117-17ae6858b06a1a7f.js:0

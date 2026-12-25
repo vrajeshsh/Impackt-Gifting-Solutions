@@ -1,0 +1,10 @@
+[   24499ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/shop?occasion=festival&_rsc=19zvn:0
+[   24501ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/corporate-gifting?_rsc=19zvn:0
+[   24502ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/about?_rsc=19zvn:0
+[   24503ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/contact?_rsc=19zvn:0
+[   24503ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/shop?_rsc=19zvn:0
+[   24598ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/shop?category=promotional-gifting&_rsc=19zvn:0
+[   24599ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/shop?category=apparel&_rsc=19zvn:0
+[   24676ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/shop?category=bags&_rsc=19zvn:0
+[   24676ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/shop?category=drinkware&_rsc=19zvn:0
+[   24677ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3002/shop?category=electronics-and-tech&_rsc=19zvn:0

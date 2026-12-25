@@ -1,22 +1,39 @@
 'use client';
 
-import { useState } from 'react';
-import { products } from '@/data/products';
+import { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
 import ProductGrid from '@/components/products/ProductGrid';
 import { useCart } from '@/lib/cart-context';
 import { useWishlist } from '@/lib/wishlist-context';
 import { Heart, Share2, Truck, Shield, RotateCcw, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { FALLBACK_IMAGE } from '@/lib/theme-context';
+import { useProducts } from '@/hooks/useShopData';
+import { Product } from '@/types';
 
-export default function ProductPage({ params }: { params: { slug: string } }) {
-  const product = products.find((p) => p.slug === params.slug);
+export default function ProductPage() {
+  const params = useParams();
+  const slug = params.slug as string;
+  const { products, loading } = useProducts();
   const { addToCart } = useCart();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
   const [mainImgError, setMainImgError] = useState(false);
   const [thumbErrors, setThumbErrors] = useState<boolean[]>([]);
+
+  const product = products.find((p) => p.slug === slug);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-warm-gray">Loading product...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!product) {
     return (

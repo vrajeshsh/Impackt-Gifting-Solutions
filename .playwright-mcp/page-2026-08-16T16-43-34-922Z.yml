@@ -1,0 +1,73 @@
+- generic [active] [ref=f20e1]:
+  - banner [ref=f20e2]:
+    - generic [ref=f20e4]:
+      - link [ref=f20e6] [cursor=pointer]:
+        - /url: /
+        - img "Impackt Gifting Solutions" [ref=f20e7]
+      - navigation [ref=f20e8]:
+        - link "Browse" [ref=f20e10] [cursor=pointer]:
+          - /url: /shop
+        - link "Corporate Gifting" [ref=f20e11] [cursor=pointer]:
+          - /url: /corporate-gifting
+        - link "About" [ref=f20e12] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=f20e13] [cursor=pointer]:
+          - /url: /contact
+      - generic [ref=f20e14]:
+        - button "Search" [ref=f20e15] [cursor=pointer]
+        - button "Account" [ref=f20e20] [cursor=pointer]
+        - button "Cart" [ref=f20e24] [cursor=pointer]
+  - main [ref=f20e28]
+  - contentinfo [ref=f20e29]:
+    - generic [ref=f20e30]:
+      - generic [ref=f20e31]:
+        - generic [ref=f20e32]:
+          - link [ref=f20e33] [cursor=pointer]:
+            - /url: /
+            - img "Impackt Gifting Solutions" [ref=f20e34]
+          - paragraph [ref=f20e35]: Thoughtfully curated gifts for life's special moments, celebrations, and the people who matter.
+          - generic [ref=f20e36]:
+            - link "Facebook" [ref=f20e37] [cursor=pointer]:
+              - /url: https://www.facebook.com/impacktgiftingsolutions
+            - link "Instagram" [ref=f20e40] [cursor=pointer]:
+              - /url: https://www.instagram.com/impacktgiftingsolutions/
+            - link "LinkedIn" [ref=f20e43] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/impackt-gifting-solutions
+        - generic [ref=f20e46]:
+          - heading "Browse" [level=4] [ref=f20e47]
+          - list [ref=f20e48]:
+            - listitem [ref=f20e49]:
+              - link "All Products" [ref=f20e50] [cursor=pointer]:
+                - /url: /shop
+            - listitem [ref=f20e51]:
+              - paragraph [ref=f20e52]: Categories
+            - listitem [ref=f20e53]:
+              - link "Drinkware" [ref=f20e54] [cursor=pointer]:
+                - /url: /shop?category=drinkware
+            - listitem [ref=f20e55]:
+              - link "Bags" [ref=f20e56] [cursor=pointer]:
+                - /url: /shop?category=bags
+            - listitem [ref=f20e57]:
+              - link "Electronics" [ref=f20e58] [cursor=pointer]:
+                - /url: /shop?category=electronics-tech
+            - listitem [ref=f20e59]:
+              - link "Promotional Gifting" [ref=f20e60] [cursor=pointer]:
+                - /url: /shop?category=promotional-gifting
+        - generic [ref=f20e61]:
+          - heading "Contact" [level=4] [ref=f20e62]
+          - list [ref=f20e63]:
+            - listitem [ref=f20e64]: 19A, Ram Mohan Dutta Rd, Sreepally, Bhowanipore, Kolkata, West Bengal 700020
+            - listitem [ref=f20e65]:
+              - link "+91 73372 88823" [ref=f20e66] [cursor=pointer]:
+                - /url: tel:+91 73372 88823
+            - listitem [ref=f20e67]:
+              - link "info@impacktgifting.com" [ref=f20e68] [cursor=pointer]:
+                - /url: mailto:info@impacktgifting.com
+      - generic [ref=f20e69]:
+        - paragraph [ref=f20e70]: © 2026 Impackt Gifting Solutions. All rights reserved.
+        - generic [ref=f20e71]:
+          - link "Privacy Policy" [ref=f20e72] [cursor=pointer]:
+            - /url: /privacy-policy
+          - link "Terms and Conditions" [ref=f20e73] [cursor=pointer]:
+            - /url: /terms-and-conditions
+  - alert [ref=f20e74]

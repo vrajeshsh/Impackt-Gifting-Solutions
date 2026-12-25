@@ -1,0 +1,4 @@
+[     263ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     320ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     371ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/products?select=occasions&occasions=not.is.null:0
+[     444ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0

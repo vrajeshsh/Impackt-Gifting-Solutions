@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { products } from '@/data/products';
+import { useProducts } from '@/hooks/useShopData';
 import ProductCard from '@/components/products/ProductCard';
 import { Timer } from 'lucide-react';
 
 export default function FlashSale() {
   const [timeLeft, setTimeLeft] = useState({ hours: 5, minutes: 22, seconds: 18 });
+  const { products, loading } = useProducts();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -33,6 +34,8 @@ export default function FlashSale() {
     .slice(0, 6);
 
   const pad = (n: number) => n.toString().padStart(2, '0');
+
+  if (!loading && flashProducts.length === 0) return null;
 
   return (
     <section className="section-padding bg-charcoal text-ivory">

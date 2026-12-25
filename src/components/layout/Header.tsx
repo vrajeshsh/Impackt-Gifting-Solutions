@@ -3,12 +3,12 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, ShoppingBag, User, ChevronRight, Moon, Sun, LogOut, Heart, Settings, LogIn, UserPlus } from 'lucide-react';
-import { categories } from '@/data/products';
+import { Menu, X, Search, ShoppingBag, User, ChevronRight, Moon, Sun, LogOut, Heart, Settings, LogIn, UserPlus, LayoutDashboard } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useWishlist } from '@/lib/wishlist-context';
 import { useTheme } from '@/lib/theme-context';
 import { useAuth } from '@/lib/auth-context';
+import { useCategories } from '@/hooks/useShopData';
 import SearchModal from '@/components/search/SearchModal';
 import AuthModal from '@/components/auth/AuthModal';
 
@@ -24,6 +24,7 @@ export default function Header() {
   const { toggleCart, items } = useCart();
   const { toggleTheme, theme } = useTheme();
   const { user, profile, isLoading, signOut, isConfigured } = useAuth();
+  const { categories } = useCategories();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -57,6 +58,8 @@ export default function Header() {
 
   const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Guest';
 
+  const isAdmin = user?.email === 'vrajeshshah58@gmail.com' && profile?.role === 'admin';
+
   return (
     <>
       <header className={`sticky top-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-ivory/95 dark:bg-obsidian/95 backdrop-blur-md shadow-sm' : 'bg-ivory dark:bg-obsidian'}`}>
@@ -82,13 +85,18 @@ export default function Header() {
             </div>
 
             <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
-              <Link href="/shop" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/shop') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Shop</Link>
               <div className="relative group">
-                <button className="text-sm font-medium text-charcoal dark:text-ivory hover:text-accent transition-colors tracking-wide flex items-center gap-1 whitespace-nowrap">
-                  Categories
-                </button>
+                <Link href="/shop" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/shop') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Browse</Link>
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-56 bg-white dark:bg-stone-900 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-soft-beige/30 dark:border-stone-800">
                   <div className="py-2">
+                    <Link
+                      href="/shop"
+                      className="block px-6 py-3 text-sm text-charcoal dark:text-ivory hover:bg-cream dark:hover:bg-stone-800 hover:text-accent transition-colors font-medium"
+                    >
+                      All Products
+                    </Link>
+                    <div className="border-t border-soft-beige/30 dark:border-stone-800 my-1" />
+                    <p className="px-6 py-2 text-xs text-warm-gray dark:text-stone-400 uppercase tracking-wider">Categories</p>
                     {categories.map((cat) => (
                       <Link
                         key={cat.id}
@@ -104,6 +112,14 @@ export default function Header() {
               <Link href="/corporate-gifting" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/corporate-gifting') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Corporate Gifting</Link>
               <Link href="/about" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/about') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>About</Link>
               <Link href="/contact" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Contact</Link>
+              {isAdmin && (
+                <Link href="/admin" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/admin') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>
+                  <span className="flex items-center gap-1.5">
+                    <LayoutDashboard className="w-4 h-4" />
+                    Admin Dashboard
+                  </span>
+                </Link>
+              )}
             </nav>
 
             <div className="flex items-center gap-1 md:gap-3">
@@ -142,6 +158,11 @@ export default function Header() {
                           <Link href="/account?tab=settings" onClick={() => setIsAccountOpen(false)} className="flex items-center gap-3 px-5 py-3 text-sm text-charcoal dark:text-ivory hover:bg-cream dark:hover:bg-stone-800 hover:text-accent transition-colors">
                             <Settings className="w-4 h-4" /> Settings & Preferences
                           </Link>
+                          {isAdmin && (
+                            <Link href="/admin" onClick={() => setIsAccountOpen(false)} className="flex items-center gap-3 px-5 py-3 text-sm text-accent font-medium hover:bg-cream dark:hover:bg-stone-800 transition-colors">
+                              <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
+                            </Link>
+                          )}
                         </>
                       ) : (
                         <button 
@@ -214,23 +235,34 @@ export default function Header() {
         {isMenuOpen && (
           <div className="lg:hidden bg-ivory dark:bg-obsidian border-t border-soft-beige/30 dark:border-stone-800">
             <nav className="max-w-7xl mx-auto px-6 py-8 space-y-6">
-              <Link href="/shop" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Shop</Link>
-              <div className="space-y-3">
-                <p className="text-xs text-warm-gray dark:text-stone-400 uppercase tracking-[0.2em]">Categories</p>
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/shop?category=${cat.slug}`}
-                    className="block text-base text-warm-gray dark:text-stone-400 hover:text-accent transition-colors pl-4"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {cat.name}
-                  </Link>
-                ))}
+              <div>
+                <Link href="/shop" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Browse</Link>
+                <div className="mt-3 space-y-2 pl-4">
+                  <Link href="/shop" className="block text-sm text-warm-gray dark:text-stone-400 hover:text-accent transition-colors" onClick={() => setIsMenuOpen(false)}>All Products</Link>
+                  <p className="text-xs text-warm-gray dark:text-stone-400 uppercase tracking-[0.2em] pt-2">Categories</p>
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      href={`/shop?category=${cat.slug}`}
+                      className="block text-base text-warm-gray dark:text-stone-400 hover:text-accent transition-colors pl-4"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {cat.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
               <Link href="/corporate-gifting" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Corporate Gifting</Link>
               <Link href="/about" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>About</Link>
               <Link href="/contact" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+              {isAdmin && (
+                <Link href="/admin" className="block text-lg font-display text-accent" onClick={() => setIsMenuOpen(false)}>
+                  <span className="flex items-center gap-2">
+                    <LayoutDashboard className="w-5 h-5" />
+                    Admin Dashboard
+                  </span>
+                </Link>
+              )}
             </nav>
           </div>
         )}

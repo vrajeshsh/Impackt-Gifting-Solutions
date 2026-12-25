@@ -1,6 +1,6 @@
 'use client';
 
-import { categories, occasions, priceRanges } from '@/data/products';
+import { Category } from '@/types';
 
 interface ProductFiltersProps {
   selectedCategory?: string;
@@ -9,6 +9,9 @@ interface ProductFiltersProps {
   onCategoryChange: (slug: string | undefined) => void;
   onOccasionChange: (slug: string | undefined) => void;
   onPriceRangeChange: (id: string | undefined) => void;
+  categories?: Category[];
+  occasions?: Category[];
+  priceRanges?: { id: string; name: string }[];
 }
 
 export default function ProductFilters({
@@ -18,6 +21,9 @@ export default function ProductFilters({
   onCategoryChange,
   onOccasionChange,
   onPriceRangeChange,
+  categories = [],
+  occasions = [],
+  priceRanges = [],
 }: ProductFiltersProps) {
   return (
     <div className="space-y-10">

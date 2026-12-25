@@ -7,11 +7,11 @@ import { useWishlist } from '@/lib/wishlist-context';
 import { useTheme } from '@/lib/theme-context';
 import { useAuth } from '@/lib/auth-context';
 import { Product } from '@/types';
-import { Heart, User, Settings, LogIn, LogOut, Moon, Sun, Package, Edit3, Save, X, Loader2 } from 'lucide-react';
+import { Heart, User, Settings, LogIn, LogOut, Moon, Sun, Package, Edit3, Save, X, Loader2, Shield, Sliders, LayoutDashboard, Users } from 'lucide-react';
 import { FALLBACK_IMAGE } from '@/lib/theme-context';
 import AuthModal from '@/components/auth/AuthModal';
 
-type Tab = 'profile' | 'orders' | 'wishlist' | 'addresses' | 'security' | 'settings';
+type Tab = 'profile' | 'orders' | 'wishlist' | 'addresses' | 'security' | 'settings' | 'admin';
 
 const orders = [
   { id: 'ORD-001', date: 'Aug 10, 2026', total: 2499, status: 'Delivered', items: 3 },
@@ -46,6 +46,24 @@ function AccountClient() {
   const [editPhone, setEditPhone] = useState(phone);
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+
+  const isAdmin = user?.email === 'vrajeshshah58@gmail.com' && profile?.role === 'admin';
+
+  const validateEmail = (value: string) => {
+    if (!value) return 'Email is required';
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(value)) return 'Invalid email format';
+    return null;
+  };
+
+  const validatePhone = (value: string) => {
+    if (!value) return 'Phone number is required';
+    const phoneRegex = /^[0-9+\-\s()]{7,15}$/;
+    if (!phoneRegex.test(value)) return 'Phone must be 7-15 digits with + - ( ) and spaces';
+    return null;
+  };
 
   const handleLogout = async () => {
     await signOut();
@@ -84,30 +102,31 @@ function AccountClient() {
           <div className="flex flex-col md:flex-row gap-8">
             <div className="md:w-64 flex-shrink-0">
               <div className="bg-white dark:bg-stone-900 border border-soft-beige/30 dark:border-stone-800 p-2 rounded-sm">
-                {[
-                  { id: 'profile' as Tab, label: 'My Profile', icon: User },
-                  { id: 'orders' as Tab, label: 'Orders', icon: Package },
-                  { id: 'wishlist' as Tab, label: 'Favorites', icon: Heart },
-                  { id: 'addresses' as Tab, label: 'Addresses', icon: User },
-                  { id: 'security' as Tab, label: 'Security', icon: Settings },
-                  { id: 'settings' as Tab, label: 'Settings', icon: Settings },
-                ].map((tab) => {
-                  const Icon = tab.icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors duration-300 rounded-sm ${
-                        activeTab === tab.id
-                          ? 'bg-cream dark:bg-stone-800 text-charcoal dark:text-ivory'
-                          : 'text-warm-gray dark:text-stone-400 hover:text-charcoal dark:hover:text-ivory hover:bg-cream/50 dark:hover:bg-stone-800/50'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      {tab.label}
-                    </button>
-                  );
-                })}
+                 {[
+                   { id: 'profile' as Tab, label: 'My Profile', icon: User },
+                   { id: 'orders' as Tab, label: 'Orders', icon: Package },
+                   { id: 'wishlist' as Tab, label: 'Favorites', icon: Heart },
+                   { id: 'addresses' as Tab, label: 'Addresses', icon: User },
+                   { id: 'security' as Tab, label: 'Security', icon: Shield },
+                   { id: 'settings' as Tab, label: 'Settings', icon: Sliders },
+                   ...(isAdmin ? [{ id: 'admin' as Tab, label: 'Admin Dashboard', icon: LayoutDashboard }] : []),
+                 ].map((tab) => {
+                   const Icon = tab.icon;
+                   return (
+                     <button
+                       key={tab.id}
+                       onClick={() => setActiveTab(tab.id)}
+                       className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors duration-300 rounded-sm ${
+                         activeTab === tab.id
+                           ? 'bg-cream dark:bg-stone-800 text-charcoal dark:text-ivory'
+                           : 'text-warm-gray dark:text-stone-400 hover:text-charcoal dark:hover:text-ivory hover:bg-cream/50 dark:hover:bg-stone-800/50'
+                       }`}
+                     >
+                       <Icon className="w-4 h-4" />
+                       {tab.label}
+                     </button>
+                   );
+                 })}
               </div>
             </div>
 
@@ -162,18 +181,22 @@ function AccountClient() {
                             <input
                               type="email"
                               value={editEmail}
-                              onChange={(e) => setEditEmail(e.target.value)}
-                              className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                              onChange={(e) => { setEditEmail(e.target.value); setEmailError(null); }}
+                              onBlur={() => setEmailError(validateEmail(editEmail))}
+                              className={`w-full px-4 py-3 border bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${emailError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/50 dark:border-stone-700'}`}
                             />
+                            {emailError && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{emailError}</p>}
                           </div>
                           <div>
                             <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Phone</label>
                             <input
                               type="tel"
                               value={editPhone}
-                              onChange={(e) => setEditPhone(e.target.value)}
-                              className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                              onChange={(e) => { setEditPhone(e.target.value); setPhoneError(null); }}
+                              onBlur={() => setPhoneError(validatePhone(editPhone))}
+                              className={`w-full px-4 py-3 border bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${phoneError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/50 dark:border-stone-700'}`}
                             />
+                            {phoneError && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{phoneError}</p>}
                           </div>
                           {saveMessage && (
                             <p className={`text-xs ${saveMessage.includes('successfully') ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
@@ -183,6 +206,11 @@ function AccountClient() {
                           <div className="flex gap-3">
                             <button 
                               onClick={async () => {
+                                const emailErr = validateEmail(editEmail);
+                                const phoneErr = validatePhone(editPhone);
+                                setEmailError(emailErr);
+                                setPhoneError(phoneErr);
+                                if (emailErr || phoneErr) return;
                                 setIsSaving(true);
                                 setSaveMessage(null);
                                 const result = await updateProfile({ 
@@ -199,6 +227,8 @@ function AccountClient() {
                                 setTimeout(() => {
                                   setIsEditing(false);
                                   setSaveMessage(null);
+                                  setEmailError(null);
+                                  setPhoneError(null);
                                 }, 1000);
                               }} 
                               disabled={isSaving}
@@ -210,6 +240,8 @@ function AccountClient() {
                             <button onClick={() => {
                               setIsEditing(false);
                               setSaveMessage(null);
+                              setEmailError(null);
+                              setPhoneError(null);
                               // Reset form values
                               setEditFullName(username);
                               setEditEmail(email);
@@ -451,6 +483,35 @@ function AccountClient() {
                         </form>
                       </div>
                     )}
+                  </div>
+                </div>
+              )}
+              {activeTab === 'admin' && isAdmin && (
+                <div className="bg-white dark:bg-stone-900 border border-soft-beige/30 dark:border-stone-800 p-8 md:p-10 rounded-sm">
+                  <h2 className="font-display text-2xl text-charcoal dark:text-ivory mb-6">Admin Dashboard</h2>
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <Link href="/admin" className="block p-6 bg-cream/50 dark:bg-stone-800/50 border border-soft-beige/30 dark:border-stone-800 rounded-sm hover:border-accent transition-colors">
+                        <LayoutDashboard className="w-8 h-8 text-accent mb-3" />
+                        <p className="font-medium text-charcoal dark:text-ivory">Manage Products</p>
+                        <p className="text-xs text-warm-gray dark:text-stone-400 mt-1">Create, edit, and delete products</p>
+                      </Link>
+                      <Link href="/admin?tab=users" className="block p-6 bg-cream/50 dark:bg-stone-800/50 border border-soft-beige/30 dark:border-stone-800 rounded-sm hover:border-accent transition-colors">
+                        <Users className="w-8 h-8 text-accent mb-3" />
+                        <p className="font-medium text-charcoal dark:text-ivory">User Directory</p>
+                        <p className="text-xs text-warm-gray dark:text-stone-400 mt-1">Manage roles and permissions</p>
+                      </Link>
+                      <Link href="/admin?tab=products" className="block p-6 bg-cream/50 dark:bg-stone-800/50 border border-soft-beige/30 dark:border-stone-800 rounded-sm hover:border-accent transition-colors">
+                        <Package className="w-8 h-8 text-accent mb-3" />
+                        <p className="font-medium text-charcoal dark:text-ivory">Bulk Upload</p>
+                        <p className="text-xs text-warm-gray dark:text-stone-400 mt-1">Import products via CSV/Excel</p>
+                      </Link>
+                    </div>
+                    <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-sm">
+                      <p className="text-xs text-amber-700 dark:text-amber-300">
+                        Admin access is restricted to <strong>vrajeshshah58@gmail.com</strong>. Direct URL navigation is protected by server-side and client-side guards.
+                      </p>
+                    </div>
                   </div>
                 </div>
               )}

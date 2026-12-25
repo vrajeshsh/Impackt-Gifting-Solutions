@@ -1,0 +1,256 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#content"
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e7]:
+        - list [ref=e11]:
+          - listitem [ref=e12]:
+            - generic [ref=e13]: 
+            - generic [ref=e15]: Kolkata, West Bengal, India
+          - listitem [ref=e16]:
+            - generic [ref=e17]: 
+            - generic [ref=e19]: +91 73372 88823
+          - listitem [ref=e20]:
+            - generic [ref=e21]: 
+            - generic [ref=e23]: info@impacktgifting.com
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - link "Facebook" [ref=e30] [cursor=pointer]:
+              - /url: https://facebook.com
+              - generic [ref=e31]: 
+          - listitem [ref=e32]:
+            - link "Twitter" [ref=e33] [cursor=pointer]:
+              - /url: https://facebook.com
+              - generic [ref=e34]: 
+          - listitem [ref=e35]:
+            - link "LinkedIn" [ref=e36] [cursor=pointer]:
+              - /url: https://facebook.com
+              - generic [ref=e37]: 
+      - generic [ref=e39]:
+        - link [ref=e43] [cursor=pointer]:
+          - /url: https://impacktgifting.com
+        - navigation [ref=e47]:
+          - text: 
+          - list [ref=e49]:
+            - listitem [ref=e50]:
+              - link "Home" [ref=e51] [cursor=pointer]:
+                - /url: https://impacktgifting.com/
+            - listitem [ref=e52]:
+              - link "About Us" [ref=e53] [cursor=pointer]:
+                - /url: https://impacktgifting.com/about-us/
+            - listitem [ref=e54]:
+              - link "Products" [ref=e55] [cursor=pointer]:
+                - /url: "#"
+                - text: Products
+                - generic [ref=e56]: 
+            - listitem [ref=e57]:
+              - link "Contact Us" [ref=e58] [cursor=pointer]:
+                - /url: https://impacktgifting.com/contact-us/
+    - main [ref=e62]:
+      - article [ref=e63]:
+        - generic [ref=e65]:
+          - region "Slides" [ref=e70]:
+            - generic [ref=e71]:
+              - group "1 / 3" [ref=e72]:
+                - img "h2-slider01" [ref=e73]
+                - generic [ref=e75]:
+                  - generic [ref=e76]: Gift More. Spend Less.
+                  - generic [ref=e77]: under rs. 100
+              - group "2 / 3" [ref=e78]:
+                - img "h2-slider2" [ref=e79]
+                - generic [ref=e81]:
+                  - generic [ref=e82]: need gift ideas?
+                  - generic [ref=e83]: under rs. 500
+              - group "3 / 3" [ref=e84]:
+                - img "h2-slider3" [ref=e85]
+                - generic [ref=e86]: corporate gifting
+              - group "1 / 3" [ref=e89]:
+                - img "h2-slider01" [ref=e90]
+                - generic [ref=e92]:
+                  - generic [ref=e93]: Gift More. Spend Less.
+                  - generic [ref=e94]: under rs. 100
+              - group "2 / 3" [ref=e95]:
+                - img "h2-slider2" [ref=e96]
+                - generic [ref=e98]:
+                  - generic [ref=e99]: need gift ideas?
+                  - generic [ref=e100]: under rs. 500
+              - group "3 / 3" [ref=e101]:
+                - img "h2-slider3" [ref=e102]
+                - generic [ref=e103]: corporate gifting
+              - group "1 / 3" [ref=e106]:
+                - img "h2-slider01" [ref=e107]
+                - generic [ref=e109]:
+                  - generic [ref=e110]: Gift More. Spend Less.
+                  - generic [ref=e111]: under rs. 100
+              - group "2 / 3" [ref=e112]:
+                - img "h2-slider2" [ref=e113]
+                - generic [ref=e115]:
+                  - generic [ref=e116]: need gift ideas?
+                  - generic [ref=e117]: under rs. 500
+              - group "3 / 3" [ref=e118]:
+                - img "h2-slider3" [ref=e119]
+                - generic [ref=e120]: corporate gifting
+            - button "Previous slide" [ref=e123] [cursor=pointer]:
+              - generic [ref=e124]: 
+            - button "Next slide" [ref=e125] [cursor=pointer]:
+              - generic [ref=e126]: 
+            - generic [ref=e127]:
+              - button "Go to slide 1" [ref=e128] [cursor=pointer]
+              - button "Go to slide 2" [ref=e129] [cursor=pointer]
+              - button "Go to slide 3" [ref=e130] [cursor=pointer]
+          - generic [ref=e132]:
+            - generic [ref=e136]:
+              - figure [ref=e137]
+              - heading "Delivering quality gifts" [level=5] [ref=e139]
+            - generic [ref=e143]:
+              - figure [ref=e144]
+              - heading "Gifts for all occasions" [level=5] [ref=e146]
+            - generic [ref=e150]:
+              - figure [ref=e151]
+              - heading "Great customer service" [level=5] [ref=e153]
+          - heading "gift items" [level=2] [ref=e158]
+          - generic [ref=e164]:
+            - heading "Bags" [level=3] [ref=e173]
+            - heading "Cookware sets" [level=3] [ref=e182]
+            - heading "Electronics" [level=3] [ref=e191]
+            - heading "Promotional gifting" [level=3] [ref=e200]
+            - heading "Apparel" [level=3] [ref=e209]
+            - heading "Drinkware" [level=3] [ref=e218]
+          - heading "corporate gifts" [level=2] [ref=e223]
+          - generic [ref=e229]:
+            - heading "bottle" [level=3] [ref=e238]
+            - heading "Card Holder" [level=3] [ref=e247]
+            - heading "Hand Bags" [level=3] [ref=e256]
+            - heading "Metal Pens" [level=3] [ref=e265]
+            - heading "Mobile Stand" [level=3] [ref=e274]
+            - heading "Pen Box" [level=3] [ref=e283]
+          - generic [ref=e285]:
+            - heading "our brands" [level=2] [ref=e288]
+            - generic [ref=e298]:
+              - group "7 / 12" [ref=e299]
+              - group "8 / 12" [ref=e303]
+              - group "9 / 12" [ref=e307]
+              - group "10 / 12" [ref=e311]
+              - group "11 / 12" [ref=e315]
+              - group "12 / 12" [ref=e319]
+              - group "1 / 12" [ref=e323]
+              - group "2 / 12" [ref=e327]
+              - group "3 / 12" [ref=e331]
+              - group "4 / 12" [ref=e335]
+              - group "5 / 12" [ref=e339]
+              - group "6 / 12" [ref=e343]
+              - group "7 / 12" [ref=e347]
+              - group "8 / 12" [ref=e351]
+              - group "9 / 12" [ref=e355]
+              - group "10 / 12" [ref=e359]
+              - group "11 / 12" [ref=e363]
+              - group "12 / 12" [ref=e367]
+              - group "1 / 12" [ref=e371]
+              - group "2 / 12" [ref=e375]
+              - group "3 / 12" [ref=e379]
+              - group "4 / 12" [ref=e383]
+              - group "5 / 12" [ref=e387]
+              - group "6 / 12" [ref=e391]
+          - heading "Our story" [level=2] [ref=e399]
+          - generic [ref=e409]:
+            - heading "about us" [level=4] [ref=e412]
+            - paragraph [ref=e415]: Welcome to Impackt Gifting Solutions (IGS), where we bring the art of gifting to a whole new level. Founded in 2023 by Rushabh Shah, IGS is built upon a legacy of excellence and innovation in the SS Kitchenware business, which has been thriving for the past 60 years. Over the decades, we have evolved from exclusively dealing in kitchenware products to offering an extensive range of premium gifting options, catering to the diverse needs of our esteemed clients.
+            - link "read more" [ref=e419] [cursor=pointer]:
+              - /url: https://impacktgifting.com/about-us/
+          - generic [ref=e424]:
+            - heading "Our Vision" [level=4] [ref=e427]
+            - paragraph [ref=e430]: At Impackt Gifting Solutions, our vision is to be the go-to destination for premium gifting solutions. We strive to continuously innovate and expand our product range, ensuring that we meet the ever-changing needs of our customers. Our focus is on providing exceptional products and unparalleled service, making every gifting experience memorable and impactful.
+          - generic [ref=e435]:
+            - heading "What Sets Us Apart" [level=2] [ref=e439]
+            - generic [ref=e448]:
+              - heading "Personalization Excellence" [level=5] [ref=e449]
+              - paragraph [ref=e450]: We understand that every individual is unique, and every relationship is special. That's why we offer a wide range of personalized gifts that can be tailored to suit your recipient's personality and preferences. From custom-made gift baskets to monogrammed keepsakes, we're here to help you create memorable moments.
+            - generic [ref=e455]:
+              - heading "Corporate Gifting Expertise" [level=5] [ref=e456]
+              - paragraph [ref=e457]: Impackt Gifting Solutions is your trusted partner in corporate gifting. We recognize the importance of nurturing business relationships, and our team of experts is dedicated to curating corporate gift solutions that reflect your brand's identity and convey your appreciation to clients, partners, and employees.
+            - generic [ref=e462]:
+              - heading "Curated Collections" [level=5] [ref=e463]
+              - paragraph [ref=e464]: Our selection of gift items spans a wide spectrum of choices, from luxury indulgences to practical everyday essentials. We take pride in offering a meticulously curated collection, ensuring that you find the perfect gift for any occasion or recipient.
+            - generic [ref=e469]:
+              - heading "Impeccable Quality" [level=5] [ref=e470]
+              - paragraph [ref=e471]: Quality is our hallmark. We source our products from trusted suppliers and artisans, ensuring that each item in our inventory meets the highest standards of craftsmanship and durability.
+            - generic [ref=e476]:
+              - heading "Sustainable Gifting" [level=5] [ref=e477]
+              - paragraph [ref=e478]: We are committed to sustainability and environmentally responsible practices. Many of our products are sourced from eco-friendly materials, and we offer options for sustainable packaging, ensuring that your gifts align with your values.
+          - generic [ref=e480]:
+            - heading "our clientele" [level=2] [ref=e483]
+            - generic [ref=e493]:
+              - group "7 / 12" [ref=e494]
+              - group "8 / 12" [ref=e498]
+              - group "9 / 12" [ref=e502]
+              - group "10 / 12" [ref=e506]
+              - group "11 / 12" [ref=e510]
+              - group "12 / 12" [ref=e514]
+              - group "1 / 12" [ref=e518]
+              - group "2 / 12" [ref=e522]
+              - group "3 / 12" [ref=e526]
+              - group "4 / 12" [ref=e530]
+              - group "5 / 12" [ref=e534]
+              - group "6 / 12" [ref=e538]
+              - group "7 / 12" [ref=e542]
+              - group "8 / 12" [ref=e546]
+              - group "9 / 12" [ref=e550]
+              - group "10 / 12" [ref=e554]
+              - group "11 / 12" [ref=e558]
+              - group "12 / 12" [ref=e562]
+              - group "1 / 12" [ref=e566]
+              - group "2 / 12" [ref=e570]
+              - group "3 / 12" [ref=e574]
+              - group "4 / 12" [ref=e578]
+              - group "5 / 12" [ref=e582]
+              - group "6 / 12" [ref=e586]
+    - generic [ref=e591]:
+      - generic [ref=e593]:
+        - generic [ref=e594]:
+          - paragraph [ref=e599]: We promise we’ll get back to you promptly– your gifting needs are always on our minds!
+          - list [ref=e603]:
+            - listitem [ref=e604]:
+              - link "Facebook" [ref=e605] [cursor=pointer]:
+                - /url: https://facebook.com
+                - generic [ref=e606]: 
+            - listitem [ref=e607]:
+              - link "Twitter" [ref=e608] [cursor=pointer]:
+                - /url: https://facebook.com
+                - generic [ref=e609]: 
+            - listitem [ref=e610]:
+              - link "LinkedIn" [ref=e611] [cursor=pointer]:
+                - /url: https://facebook.com
+                - generic [ref=e612]: 
+        - generic [ref=e613]:
+          - heading "INFOMATION" [level=4] [ref=e616]
+          - generic [ref=e620]:
+            - link "Home" [ref=e622] [cursor=pointer]:
+              - /url: https://impacktgifting.com/
+            - link "About Us" [ref=e626] [cursor=pointer]:
+              - /url: https://impacktgifting.com/about-us/
+        - generic [ref=e629]:
+          - heading "Useful links" [level=4] [ref=e632]
+          - generic [ref=e636]:
+            - link "Products" [ref=e638] [cursor=pointer]:
+              - /url: https://impacktgifting.com/products/
+            - link "Contact Us" [ref=e642] [cursor=pointer]:
+              - /url: https://impacktgifting.com/contact-us/
+        - generic [ref=e645]:
+          - heading "contact info" [level=4] [ref=e648]
+          - list [ref=e651]:
+            - listitem [ref=e652]:
+              - generic [ref=e653]: 
+              - generic [ref=e655]: 19A, Ram Mohan Dutta Rd, Sreepally, Bhowanipore, Kolkata, West Bengal 700020
+            - listitem [ref=e656]:
+              - generic [ref=e657]: 
+              - generic [ref=e659]: +91 73372 88823
+            - listitem [ref=e660]:
+              - generic [ref=e661]: 
+              - generic [ref=e663]: info@impacktgifting.com
+      - paragraph [ref=e669]:
+        - text: Copyright© 2025 Impackt Gifting Solutions.
+        - link "." [ref=e670] [cursor=pointer]:
+          - /url: https://adamiano.com/
+        - text: All Rights Reserved.
+  - generic [ref=e671]: desktop

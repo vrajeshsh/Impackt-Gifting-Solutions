@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { products } from '@/data/products';
+import { useProducts } from '@/hooks/useShopData';
 import ProductCard from '@/components/products/ProductCard';
 import Link from 'next/link';
 
@@ -10,9 +10,10 @@ interface FeaturedCollectionProps {
 }
 
 export default function FeaturedCollection({ title, filter }: FeaturedCollectionProps) {
+  const { products, loading } = useProducts();
   const filtered = products.filter((p) => p[filter]).slice(0, 8);
   
-  if (filtered.length === 0) return null;
+  if (!loading && filtered.length === 0) return null;
 
   return (
     <section className="section-padding bg-ivory dark:bg-obsidian transition-colors duration-300">

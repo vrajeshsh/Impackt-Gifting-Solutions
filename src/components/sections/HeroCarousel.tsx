@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Timer } from 'lucide-react';
-import { products } from '@/data/products';
+import { useProducts } from '@/hooks/useShopData';
 
 const slides = [
   {
@@ -13,7 +13,7 @@ const slides = [
     cta: 'Shop Festive Sale',
     href: '/shop?occasion=festival',
     image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1920&h=1080&fit=crop&auto=format',
-    dealProduct: products.find((p) => p.slug === 'festive-gift-hamper'),
+    dealSlug: 'festive-gift-hamper',
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ const slides = [
     cta: 'Get Bulk Quote',
     href: '/corporate-gifting',
     image: 'https://images.unsplash.com/photo-1585336261022-680e295c3f31?w=1920&h=1080&fit=crop&auto=format',
-    dealProduct: products.find((p) => p.slug === 'metal-pen-set'),
+    dealSlug: 'metal-pen-set',
   },
   {
     id: 3,
@@ -31,13 +31,14 @@ const slides = [
     cta: 'Explore Premium',
     href: '/shop?category=promotional-gifting',
     image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1920&h=1080&fit=crop&auto=format',
-    dealProduct: products.find((p) => p.slug === 'pen-box-executive'),
+    dealSlug: 'pen-box-executive',
   },
 ];
 
 export default function HeroCarousel() {
   const [current, setCurrent] = useState(0);
   const [timeLeft, setTimeLeft] = useState({ hours: 5, minutes: 22, seconds: 18 });
+  const { products } = useProducts();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -71,7 +72,7 @@ export default function HeroCarousel() {
 
   const pad = (n: number) => n.toString().padStart(2, '0');
   const slide = slides[current];
-  const dealProduct = slide.dealProduct;
+  const dealProduct = products.find((p) => p.slug === slide.dealSlug);
 
   const TitleTag = ({ text, isActive }: { text: string; isActive: boolean }) =>
     isActive ? (

@@ -1,0 +1,99 @@
+- generic [active] [ref=f3e1]:
+  - alert [ref=f3e2]
+  - banner [ref=f3e3]:
+    - generic [ref=f3e5]:
+      - link [ref=f3e7] [cursor=pointer]:
+        - /url: /
+        - img "Impackt Gifting Solutions" [ref=f3e8]
+      - navigation [ref=f3e9]:
+        - link "Browse" [ref=f3e11] [cursor=pointer]:
+          - /url: /shop
+        - link "Corporate Gifting" [ref=f3e12] [cursor=pointer]:
+          - /url: /corporate-gifting
+        - link "About" [ref=f3e13] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=f3e14] [cursor=pointer]:
+          - /url: /contact
+      - generic [ref=f3e15]:
+        - button "Search" [ref=f3e16] [cursor=pointer]
+        - button "Account" [ref=f3e21] [cursor=pointer]
+        - button "Cart" [ref=f3e25] [cursor=pointer]
+  - main [ref=f3e29]:
+    - generic [ref=f3e30]:
+      - generic [ref=f3e32]:
+        - paragraph [ref=f3e33]: Our Collection
+        - heading "Shop" [level=1] [ref=f3e34]
+        - paragraph [ref=f3e35]: Discover our collection of premium gifts for every occasion
+      - generic [ref=f3e36]:
+        - generic [ref=f3e37]:
+          - generic [ref=f3e38]: Loading...
+          - textbox "Search products..." [ref=f3e42]
+        - complementary [ref=f3e47]:
+          - generic [ref=f3e49]:
+            - generic [ref=f3e50]:
+              - heading "Categories" [level=3] [ref=f3e51]
+              - button "All Categories" [ref=f3e53] [cursor=pointer]
+            - generic [ref=f3e54]:
+              - heading "Occasions" [level=3] [ref=f3e55]
+              - button "All Occasions" [ref=f3e57] [cursor=pointer]
+            - generic [ref=f3e58]:
+              - heading "Price" [level=3] [ref=f3e59]
+              - generic [ref=f3e60]:
+                - button "All Prices" [ref=f3e61] [cursor=pointer]
+                - button "Under ₹250" [ref=f3e62] [cursor=pointer]
+                - button "₹250 - ₹500" [ref=f3e63] [cursor=pointer]
+                - button "₹500 - ₹1,000" [ref=f3e64] [cursor=pointer]
+                - button "₹1,000 - ₹2,500" [ref=f3e65] [cursor=pointer]
+                - button "₹2,500+" [ref=f3e66] [cursor=pointer]
+  - contentinfo [ref=f3e101]:
+    - generic [ref=f3e102]:
+      - generic [ref=f3e103]:
+        - generic [ref=f3e104]:
+          - link [ref=f3e105] [cursor=pointer]:
+            - /url: /
+            - img "Impackt Gifting Solutions" [ref=f3e106]
+          - paragraph [ref=f3e107]: Thoughtfully curated gifts for life's special moments, celebrations, and the people who matter.
+          - generic [ref=f3e108]:
+            - link "Facebook" [ref=f3e109] [cursor=pointer]:
+              - /url: https://www.facebook.com/impacktgiftingsolutions
+            - link "Instagram" [ref=f3e112] [cursor=pointer]:
+              - /url: https://www.instagram.com/impacktgiftingsolutions/
+            - link "LinkedIn" [ref=f3e115] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/impackt-gifting-solutions
+        - generic [ref=f3e118]:
+          - heading "Browse" [level=4] [ref=f3e119]
+          - list [ref=f3e120]:
+            - listitem [ref=f3e121]:
+              - link "All Products" [ref=f3e122] [cursor=pointer]:
+                - /url: /shop
+            - listitem [ref=f3e123]:
+              - paragraph [ref=f3e124]: Categories
+            - listitem [ref=f3e125]:
+              - link "Drinkware" [ref=f3e126] [cursor=pointer]:
+                - /url: /shop?category=drinkware
+            - listitem [ref=f3e127]:
+              - link "Bags" [ref=f3e128] [cursor=pointer]:
+                - /url: /shop?category=bags
+            - listitem [ref=f3e129]:
+              - link "Electronics" [ref=f3e130] [cursor=pointer]:
+                - /url: /shop?category=electronics-tech
+            - listitem [ref=f3e131]:
+              - link "Promotional Gifting" [ref=f3e132] [cursor=pointer]:
+                - /url: /shop?category=promotional-gifting
+        - generic [ref=f3e133]:
+          - heading "Contact" [level=4] [ref=f3e134]
+          - list [ref=f3e135]:
+            - listitem [ref=f3e136]: 19A, Ram Mohan Dutta Rd, Sreepally, Bhowanipore, Kolkata, West Bengal 700020
+            - listitem [ref=f3e137]:
+              - link "+91 73372 88823" [ref=f3e138] [cursor=pointer]:
+                - /url: tel:+91 73372 88823
+            - listitem [ref=f3e139]:
+              - link "info@impacktgifting.com" [ref=f3e140] [cursor=pointer]:
+                - /url: mailto:info@impacktgifting.com
+      - generic [ref=f3e141]:
+        - paragraph [ref=f3e142]: © 2026 Impackt Gifting Solutions. All rights reserved.
+        - generic [ref=f3e143]:
+          - link "Privacy Policy" [ref=f3e144] [cursor=pointer]:
+            - /url: /privacy-policy
+          - link "Terms and Conditions" [ref=f3e145] [cursor=pointer]:
+            - /url: /terms-and-conditions

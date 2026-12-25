@@ -1,0 +1,9 @@
+[     464ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:38559
+[     735ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     801ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     850ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     914ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[     965ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[    1026ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[    1082ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
+[    1135ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://iiemzocumkgrlycensgy.supabase.co/rest/v1/categories?select=*&order=name.asc:0
