@@ -7,7 +7,8 @@ import { useWishlist } from '@/lib/wishlist-context';
 import { useTheme } from '@/lib/theme-context';
 import { useAuth } from '@/lib/auth-context';
 import { Product } from '@/types';
-import { Heart, User, Settings, LogIn, LogOut, Moon, Sun, Package, Edit3, Save, X, Loader2, Shield, Sliders, LayoutDashboard, Users } from 'lucide-react';
+import { Heart, User, Settings, LogIn, LogOut, Moon, Sun, Package, Edit3, Save, X, Loader2, Shield, Sliders, LayoutDashboard } from 'lucide-react';
+import { ADMIN_EMAIL } from '@/lib/admin';
 import { FALLBACK_IMAGE } from '@/lib/theme-context';
 import AuthModal from '@/components/auth/AuthModal';
 
@@ -489,27 +490,15 @@ function AccountClient() {
               {activeTab === 'admin' && isAdmin && (
                 <div className="bg-white dark:bg-stone-900 border border-soft-beige/30 dark:border-stone-800 p-8 md:p-10 rounded-sm">
                   <h2 className="font-display text-2xl text-charcoal dark:text-ivory mb-6">Admin Dashboard</h2>
-                  <div className="space-y-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      <Link href="/admin" className="block p-6 bg-cream/50 dark:bg-stone-800/50 border border-soft-beige/30 dark:border-stone-800 rounded-sm hover:border-accent transition-colors">
-                        <LayoutDashboard className="w-8 h-8 text-accent mb-3" />
-                        <p className="font-medium text-charcoal dark:text-ivory">Manage Products</p>
-                        <p className="text-xs text-warm-gray dark:text-stone-400 mt-1">Create, edit, and delete products</p>
-                      </Link>
-                      <Link href="/admin?tab=users" className="block p-6 bg-cream/50 dark:bg-stone-800/50 border border-soft-beige/30 dark:border-stone-800 rounded-sm hover:border-accent transition-colors">
-                        <Users className="w-8 h-8 text-accent mb-3" />
-                        <p className="font-medium text-charcoal dark:text-ivory">User Directory</p>
-                        <p className="text-xs text-warm-gray dark:text-stone-400 mt-1">Manage roles and permissions</p>
-                      </Link>
-                      <Link href="/admin?tab=products" className="block p-6 bg-cream/50 dark:bg-stone-800/50 border border-soft-beige/30 dark:border-stone-800 rounded-sm hover:border-accent transition-colors">
-                        <Package className="w-8 h-8 text-accent mb-3" />
-                        <p className="font-medium text-charcoal dark:text-ivory">Bulk Upload</p>
-                        <p className="text-xs text-warm-gray dark:text-stone-400 mt-1">Import products via CSV/Excel</p>
-                      </Link>
-                    </div>
+<div className="space-y-6">
+                    <Link href="/admin/inventory" className="block p-6 bg-cream/50 dark:bg-stone-800/50 border border-soft-beige/30 dark:border-stone-800 rounded-sm hover:border-accent transition-colors">
+                      <LayoutDashboard className="w-8 h-8 text-accent mb-3" />
+                      <p className="font-medium text-charcoal dark:text-ivory">Inventory Management</p>
+                      <p className="text-xs text-warm-gray dark:text-stone-400 mt-1">Manage products, stock, and low/out-of-stock alerts</p>
+                    </Link>
                     <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-sm">
                       <p className="text-xs text-amber-700 dark:text-amber-300">
-                        Admin access is restricted to <strong>vrajeshshah58@gmail.com</strong>. Direct URL navigation is protected by server-side and client-side guards.
+                        Admin access is restricted to <strong>{ADMIN_EMAIL}</strong>. Direct URL navigation is protected by server-side and client-side guards.
                       </p>
                     </div>
                   </div>

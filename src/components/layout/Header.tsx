@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, ShoppingBag, User, ChevronRight, Moon, Sun, LogOut, Heart, Settings, LogIn, UserPlus, LayoutDashboard, Package } from 'lucide-react';
+import { Menu, X, Search, ShoppingBag, User, ChevronRight, Moon, Sun, LogOut, Heart, Settings, LogIn, UserPlus, Package } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useWishlist } from '@/lib/wishlist-context';
 import { useTheme } from '@/lib/theme-context';
@@ -121,12 +121,6 @@ export default function Header() {
                       Inventory
                     </span>
                   </Link>
-                  <Link href="/admin" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/admin') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>
-                    <span className="flex items-center gap-1.5">
-                      <LayoutDashboard className="w-4 h-4" />
-                      Admin Dashboard
-                    </span>
-                  </Link>
                 </>
               )}
             </nav>
@@ -171,9 +165,6 @@ export default function Header() {
                             <>
                               <Link href="/admin/inventory" onClick={() => setIsAccountOpen(false)} className="flex items-center gap-3 px-5 py-3 text-sm text-accent font-medium hover:bg-cream dark:hover:bg-stone-800 transition-colors">
                                 <Package className="w-4 h-4" /> Inventory Management
-                              </Link>
-                              <Link href="/admin" onClick={() => setIsAccountOpen(false)} className="flex items-center gap-3 px-5 py-3 text-sm text-accent font-medium hover:bg-cream dark:hover:bg-stone-800 transition-colors">
-                                <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
                               </Link>
                             </>
                           )}
@@ -274,14 +265,6 @@ export default function Header() {
                   <span className="flex items-center gap-2">
                     <Package className="w-5 h-5" />
                     Inventory Management
-                  </span>
-                </Link>
-              )}
-              {isAdmin && (
-                <Link href="/admin" className="block text-lg font-display text-accent" onClick={() => setIsMenuOpen(false)}>
-                  <span className="flex items-center gap-2">
-                    <LayoutDashboard className="w-5 h-5" />
-                    Admin Dashboard
                   </span>
                 </Link>
               )}

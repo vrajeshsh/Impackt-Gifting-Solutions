@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   description: 'Discover premium corporate gifting, personalized gifts, and luxury employee gifts at Impackt Gifting Solutions. Custom branding, bulk orders, and curated hampers for every occasion. Based in Kolkata, India.',
   keywords: ['corporate gifting', 'personalized gifts', 'luxury employee gifts', 'custom corporate gifts', 'premium gifting India', 'employee appreciation gifts', 'client gifts', 'Diwali gifts', 'corporate gifting Kolkata', 'gift hampers'],
   authors: [{ name: 'Impackt Gifting Solutions' }],
+  metadataBase: new URL('https://impacktgifting.com'),
   robots: {
     index: true,
     follow: true,
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://impacktgifting.netlify.app',
+    url: 'https://impacktgifting.com',
     siteName: 'Impackt Gifting Solutions',
     title: 'Impackt Gifting Solutions | Premium Gifts for Every Occasion',
     description: 'Discover premium corporate gifting, personalized gifts, and luxury employee gifts. Custom branding, bulk orders, and curated hampers for every occasion.',
