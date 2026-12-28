@@ -88,30 +88,30 @@ export default function UpdatePasswordPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-ivory dark:bg-charcoal">
+      <div className="min-h-screen flex items-center justify-center bg-ivory dark:bg-obsidian">
         <Loader2 className="w-6 h-6 animate-spin text-accent dark:text-warm-gold" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-ivory dark:bg-charcoal p-4">
-      <div className="relative bg-ivory dark:bg-stone-900 shadow-2xl w-full max-w-md border border-soft-beige/30 dark:border-stone-800 rounded-sm">
+    <div className="min-h-screen flex items-center justify-center bg-ivory dark:bg-obsidian p-4">
+      <div className="modal-panel relative bg-white dark:bg-stone-900 shadow-xl w-full max-w-md border border-soft-beige/70 dark:border-stone-800 rounded-2xl overflow-hidden">
         <div className="p-8">
           {!isConfigured && (
-            <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs rounded-sm">
+            <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs rounded-xl">
               Database connection missing - Check .env.local
             </div>
           )}
 
           {success && (
-            <div className="mb-4 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 text-xs rounded-sm">
+            <div className="mb-4 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 text-xs rounded-xl">
               {success}
             </div>
           )}
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-200 text-xs rounded-sm">
+            <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-200 text-xs rounded-xl">
               {error}
             </div>
           )}
@@ -119,8 +119,8 @@ export default function UpdatePasswordPage() {
           {isExpired ? (
             <>
               <div className="mb-6">
-                <h1 className="text-2xl font-serif text-charcoal dark:text-ivory">Link Expired</h1>
-                <p className="mt-2 text-sm text-warm-gray dark:text-stone-400">
+                <h1 className="text-2xl font-display text-charcoal dark:text-ivory">Link Expired</h1>
+                <p className="mt-2 text-sm text-stone-700 dark:text-stone-300">
                   Your password reset link has expired or has already been used. Please request a new one.
                 </p>
               </div>
@@ -128,7 +128,7 @@ export default function UpdatePasswordPage() {
               <button
                 type="button"
                 onClick={handleRequestNewLink}
-                className="w-full btn-primary"
+                className="w-full btn-primary rounded-xl"
               >
                 Request New Reset Link
               </button>
@@ -136,8 +136,8 @@ export default function UpdatePasswordPage() {
           ) : (
             <>
               <div className="mb-8">
-                <h1 className="text-2xl font-serif text-charcoal dark:text-ivory">Update Password</h1>
-                <p className="mt-2 text-sm text-warm-gray dark:text-stone-400">
+                <h1 className="text-2xl font-display text-charcoal dark:text-ivory">Update Password</h1>
+                <p className="mt-2 text-sm text-stone-700 dark:text-stone-300">
                   Enter your new password below.
                 </p>
               </div>
@@ -150,7 +150,7 @@ export default function UpdatePasswordPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                    className="w-full px-4 py-3 rounded-xl border border-soft-beige dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors text-sm text-charcoal dark:text-ivory"
                     placeholder="Enter new password"
                   />
                 </div>
@@ -162,7 +162,7 @@ export default function UpdatePasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
-                    className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                    className="w-full px-4 py-3 rounded-xl border border-soft-beige dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors text-sm text-charcoal dark:text-ivory"
                     placeholder="Confirm new password"
                   />
                 </div>
@@ -170,7 +170,7 @@ export default function UpdatePasswordPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full btn-primary rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

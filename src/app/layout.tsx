@@ -57,7 +57,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${playfair.variable} font-body bg-ivory text-charcoal antialiased transition-colors duration-300`}>
+      <body className={`${inter.variable} ${playfair.variable} font-body bg-ivory dark:bg-obsidian text-charcoal dark:text-ivory antialiased transition-colors duration-300`}>
         <EnvValidationBanner />
         <ThemeProvider>
           <AuthProvider>
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <WishlistProvider>
                 <ToastProvider>
                   <Header />
-                  <main className="pt-16 md:pt-24">{children}</main>
+                  <main>{children}</main>
                   <Footer />
                   <CartDrawer />
                   <GlobalImageErrorHandler />

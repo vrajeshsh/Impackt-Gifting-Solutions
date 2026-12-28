@@ -118,14 +118,9 @@ export default function Header() {
               <Link href="/corporate-gifting" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/corporate-gifting') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Corporate Gifting</Link>
               <Link href="/contact" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Contact</Link>
               {isAdmin && (
-                <>
-                  <Link href="/admin/inventory" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/admin/inventory') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>
-                    <span className="flex items-center gap-1.5">
-                      <Package className="w-4 h-4" />
-                      Inventory
-                    </span>
-                  </Link>
-                </>
+                <Link href="/admin/inventory" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/admin/inventory') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>
+                  Inventory
+                </Link>
               )}
             </nav>
 
@@ -265,10 +260,7 @@ export default function Header() {
               <Link href="/contact" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Contact</Link>
               {isAdmin && (
                 <Link href="/admin/inventory" className="block text-lg font-display text-accent" onClick={() => setIsMenuOpen(false)}>
-                  <span className="flex items-center gap-2">
-                    <Package className="w-5 h-5" />
-                    Inventory Management
-                  </span>
+                  Inventory Management
                 </Link>
               )}
             </nav>
