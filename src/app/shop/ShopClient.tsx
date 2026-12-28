@@ -15,7 +15,7 @@ export default function ShopClient() {
   const { occasions } = useOccasions();
 
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>(searchParams.get('category') || undefined);
-  const [selectedOccasion, setSelectedOccasion] = useState<string | undefined>(undefined);
+  const [selectedOccasion, setSelectedOccasion] = useState<string | undefined>(searchParams.get('occasion') || undefined);
   const [selectedPriceRange, setSelectedPriceRange] = useState<string | undefined>(undefined);
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
@@ -29,6 +29,16 @@ export default function ShopClient() {
       setSelectedCategory(undefined);
     }
   }, [searchParams, categories]);
+
+  useEffect(() => {
+    const occasionParam = searchParams.get('occasion');
+    if (occasionParam !== null) {
+      const validOccasion = occasions.find((o) => o.slug === occasionParam);
+      setSelectedOccasion(validOccasion ? occasionParam : undefined);
+    } else {
+      setSelectedOccasion(undefined);
+    }
+  }, [searchParams, occasions]);
 
   const filtered = useMemo(() => {
     return products.filter((product) => {

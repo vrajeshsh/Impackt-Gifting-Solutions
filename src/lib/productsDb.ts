@@ -30,7 +30,7 @@ export async function getProducts(): Promise<Product[]> {
     category: row.category || 'Uncategorized',
     subcategory: row.category || 'Uncategorized',
     tags: row.tags || [],
-    occasions: [],
+    occasions: (row as { occasions?: string[] | null }).occasions ?? [],
     images: row.image_url ? [row.image_url] : [],
     personalizable: false,
     availability: 'in_stock',
