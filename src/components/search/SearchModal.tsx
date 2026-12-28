@@ -84,8 +84,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     : products;
 
   return (
-    <div className="fixed inset-0 z-[60] bg-charcoal/40 dark:bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-ivory dark:bg-stone-900 shadow-2xl w-full max-w-2xl mx-auto mt-20 md:mt-32 mx-4 md:mx-auto" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-backdrop fixed inset-0 z-[60] bg-charcoal/50 dark:bg-black/70 backdrop-blur-sm px-4" onClick={onClose}>
+      <div className="modal-panel bg-ivory dark:bg-stone-900 border border-soft-beige/40 dark:border-stone-800 rounded-2xl overflow-hidden shadow-2xl w-full max-w-2xl mx-auto mt-20 md:mt-32" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between p-4 border-b border-soft-beige/30 dark:border-stone-800">
           <form onSubmit={handleSubmit} className="flex-1 flex items-center gap-3">
             <Search className="w-5 h-5 text-warm-gray dark:text-stone-400 flex-shrink-0" />
@@ -98,7 +98,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               className="flex-1 bg-transparent border-none outline-none text-charcoal dark:text-ivory placeholder:text-warm-gray/60 dark:placeholder:text-stone-500 text-base"
             />
           </form>
-          <button onClick={onClose} className="p-2 hover:text-accent transition-colors" aria-label="Close search">
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-cream dark:hover:bg-stone-800 hover:text-accent transition-colors" aria-label="Close search">
             <X className="w-5 h-5" />
           </button>
         </div>

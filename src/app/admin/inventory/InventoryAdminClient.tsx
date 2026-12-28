@@ -349,7 +349,7 @@ function ProductModal({
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl border border-soft-beige/30 dark:border-stone-800">
+      <div className="modal-panel relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-soft-beige/40 dark:border-stone-800">
         <div className="p-6">
           <div className="flex items-start justify-between gap-4 mb-5">
             <div>
@@ -685,7 +685,7 @@ function StockModal({
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto rounded-xl border border-soft-beige/30 dark:border-stone-800">
+      <div className="modal-panel relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl border border-soft-beige/40 dark:border-stone-800">
         <div className="p-6">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
@@ -856,7 +856,7 @@ function BulkStockModal({
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl border border-soft-beige/30 dark:border-stone-800">
+      <div className="modal-panel relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-soft-beige/40 dark:border-stone-800">
         <div className="p-6">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
@@ -1132,7 +1132,7 @@ function HistoryModal({
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xl border border-soft-beige/30 dark:border-stone-800">
+      <div className="modal-panel relative bg-white dark:bg-stone-900 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-soft-beige/40 dark:border-stone-800">
         <div className="p-6">
           <div className="flex items-start justify-between gap-4 mb-1">
             <div>

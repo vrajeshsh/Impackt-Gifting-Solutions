@@ -65,7 +65,7 @@ export default function Header() {
     <>
       <header className={`sticky top-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-ivory/95 dark:bg-obsidian/95 backdrop-blur-md shadow-sm' : 'bg-ivory dark:bg-obsidian'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16 md:h-24">
+          <div className="flex items-center justify-between h-20 md:h-24">
             <div className="flex items-center gap-4">
               <button
                 className="lg:hidden p-2 -ml-2 text-charcoal dark:text-ivory hover:text-accent transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
@@ -76,11 +76,16 @@ export default function Header() {
                 {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
 
-              <Link href="/" className="block shrink-0">
+              <Link href="/" className="block shrink-0 bg-transparent">
                 <img
-                  src="https://impacktgifting.com/wp-content/uploads/2024/08/IGS-Logo-2.png"
+                  src="/logo.png"
                   alt="Impackt Gifting Solutions"
-                  className="h-10 md:h-12 w-auto max-w-[160px] object-contain"
+                  className="h-12 sm:h-14 md:h-16 lg:h-[72px] w-auto object-contain bg-transparent dark:hidden"
+                />
+                <img
+                  src="/logo-light.png"
+                  alt="Impackt Gifting Solutions"
+                  className="hidden dark:block h-12 sm:h-14 md:h-16 lg:h-[72px] w-auto object-contain bg-transparent"
                 />
               </Link>
             </div>
@@ -111,7 +116,6 @@ export default function Header() {
                 </div>
               </div>
               <Link href="/corporate-gifting" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/corporate-gifting') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Corporate Gifting</Link>
-              <Link href="/about" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/about') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>About</Link>
               <Link href="/contact" className={`text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-accent' : 'text-charcoal dark:text-ivory hover:text-accent'}`}>Contact</Link>
               {isAdmin && (
                 <>
@@ -258,7 +262,6 @@ export default function Header() {
                 </div>
               </div>
               <Link href="/corporate-gifting" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Corporate Gifting</Link>
-              <Link href="/about" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>About</Link>
               <Link href="/contact" className="block text-lg font-display text-charcoal dark:text-ivory" onClick={() => setIsMenuOpen(false)}>Contact</Link>
               {isAdmin && (
                 <Link href="/admin/inventory" className="block text-lg font-display text-accent" onClick={() => setIsMenuOpen(false)}>

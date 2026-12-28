@@ -11,7 +11,7 @@ function CartDrawerItem({ item, onUpdateQuantity, onRemove }: { item: CartItemTy
 
   return (
     <div className="flex gap-5 pb-8 border-b border-soft-beige/30 dark:border-stone-800 last:border-0">
-      <div className="relative w-20 h-24 bg-cream dark:bg-stone-800 flex-shrink-0">
+      <div className="relative w-20 h-24 bg-cream dark:bg-stone-800 rounded-xl overflow-hidden flex-shrink-0">
         <img loading="lazy"
           src={imgError ? FALLBACK_IMAGE : item.product.images[0]}
           alt={item.product.name}
@@ -33,7 +33,7 @@ function CartDrawerItem({ item, onUpdateQuantity, onRemove }: { item: CartItemTy
         <div className="flex items-center gap-3">
           <button
             onClick={() => onUpdateQuantity(item.product.id, item.quantity - 1)}
-            className="w-8 h-8 border border-soft-beige/50 dark:border-stone-700 flex items-center justify-center hover:border-charcoal dark:hover:border-ivory transition-colors duration-300 text-charcoal dark:text-ivory"
+            className="w-8 h-8 rounded-lg border border-soft-beige/60 dark:border-stone-700 flex items-center justify-center hover:border-charcoal dark:hover:border-ivory transition-colors duration-200 text-charcoal dark:text-ivory"
             aria-label="Decrease quantity"
           >
             <Minus className="w-3 h-3" />
@@ -41,7 +41,7 @@ function CartDrawerItem({ item, onUpdateQuantity, onRemove }: { item: CartItemTy
           <span className="text-sm w-6 text-center text-charcoal dark:text-ivory">{item.quantity}</span>
           <button
             onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
-            className="w-8 h-8 border border-soft-beige/50 dark:border-stone-700 flex items-center justify-center hover:border-charcoal dark:hover:border-ivory transition-colors duration-300 text-charcoal dark:text-ivory"
+            className="w-8 h-8 rounded-lg border border-soft-beige/60 dark:border-stone-700 flex items-center justify-center hover:border-charcoal dark:hover:border-ivory transition-colors duration-200 text-charcoal dark:text-ivory"
             aria-label="Increase quantity"
           >
             <Plus className="w-3 h-3" />
@@ -61,15 +61,15 @@ export default function CartDrawer() {
 
   return (
     <>
-      <div className="fixed inset-0 bg-charcoal/30 dark:bg-black/60 backdrop-blur-sm z-50" onClick={toggleCart} />
-      <div className="fixed right-0 top-0 h-full w-full max-w-md bg-ivory dark:bg-stone-900 z-50 shadow-2xl flex flex-col transition-colors duration-300">
+      <div className="modal-backdrop fixed inset-0 bg-charcoal/40 dark:bg-black/65 backdrop-blur-sm z-50" onClick={toggleCart} />
+      <div className="drawer-panel fixed right-0 top-0 h-full w-full max-w-md bg-ivory dark:bg-stone-900 rounded-l-2xl z-50 shadow-2xl flex flex-col border-l border-soft-beige/40 dark:border-stone-800">
         <div className="flex items-center justify-between p-6 md:p-8 border-b border-soft-beige/30 dark:border-stone-800">
           <div>
             <p className="text-xs text-warm-gray dark:text-stone-400 uppercase tracking-[0.2em] mb-1">Shopping Bag</p>
             <h2 className="font-display text-2xl text-charcoal dark:text-ivory">{items.length} {items.length === 1 ? 'item' : 'items'}</h2>
           </div>
-          <button onClick={toggleCart} className="p-2 hover:text-accent transition-colors duration-300" aria-label="Close cart">
-            <X className="w-6 h-6" />
+          <button onClick={toggleCart} className="p-2 rounded-full hover:bg-cream dark:hover:bg-stone-800 hover:text-accent transition-colors duration-200" aria-label="Close cart">
+            <X className="w-5 h-5" />
           </button>
         </div>
         
@@ -99,8 +99,8 @@ export default function CartDrawer() {
               <span className="font-display text-xl text-charcoal dark:text-ivory">&#8377;{subtotal.toLocaleString('en-IN')}</span>
             </div>
             <p className="text-warm-gray dark:text-stone-400 text-xs font-light">Shipping and taxes calculated at checkout</p>
-            <button className="w-full btn-primary">Checkout</button>
-            <button onClick={toggleCart} className="w-full btn-secondary">Continue Shopping</button>
+            <button className="w-full btn-primary rounded-xl">Checkout</button>
+            <button onClick={toggleCart} className="w-full btn-secondary rounded-xl">Continue Shopping</button>
           </div>
         )}
       </div>

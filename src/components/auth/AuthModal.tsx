@@ -180,11 +180,11 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-charcoal/40 dark:bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-ivory dark:bg-stone-900 shadow-2xl w-full max-w-md border border-soft-beige/30 dark:border-stone-800 rounded-sm">
+      <div className="modal-backdrop absolute inset-0 bg-charcoal/50 dark:bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="modal-panel relative bg-ivory dark:bg-stone-900 shadow-2xl w-full max-w-md border border-soft-beige/40 dark:border-stone-800 rounded-2xl overflow-hidden">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1 text-warm-gray dark:text-stone-400 hover:text-charcoal dark:hover:text-ivory transition-colors"
+          className="absolute top-4 right-4 p-2 rounded-full text-stone-600 dark:text-stone-400 hover:bg-cream dark:hover:bg-stone-800 hover:text-charcoal dark:hover:text-ivory transition-colors"
           aria-label="Close"
         >
           <X className="w-5 h-5" />
@@ -251,7 +251,7 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isGoogleLoading || isSubmitting}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 hover:bg-cream dark:hover:bg-stone-700 transition-colors text-sm font-medium text-charcoal dark:text-ivory disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border border-soft-beige/60 dark:border-stone-700 bg-white dark:bg-stone-800 hover:bg-cream dark:hover:bg-stone-700 transition-colors text-sm font-medium text-charcoal dark:text-ivory disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isGoogleLoading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -280,7 +280,7 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
                    value={fullName}
                    onChange={(e) => setFullName(e.target.value)}
                    required
-                   className="w-full px-4 py-3 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                   className="w-full px-4 py-3 rounded-xl border border-soft-beige/60 dark:border-stone-700 bg-white dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
                    placeholder="Enter your full name"
                  />
                </div>
@@ -292,7 +292,7 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
                  value={email}
                  onChange={(e) => { setEmail(e.target.value); setEmailError(null); }}
                  onBlur={() => setEmailError(validateEmail(email))}
-                 className={`w-full px-4 py-3 border bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${emailError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/50 dark:border-stone-700'}`}
+                 className={`w-full px-4 py-3 rounded-xl border bg-white dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${emailError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/60 dark:border-stone-700'}`}
                  placeholder="Enter your email"
                />
                {emailError && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{emailError}</p>}
@@ -305,7 +305,7 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
                    value={phoneNumber}
                    onChange={(e) => { setPhoneNumber(e.target.value); setPhoneError(null); }}
                    onBlur={() => setPhoneError(validatePhone(phoneNumber))}
-                   className={`w-full px-4 py-3 border bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${phoneError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/50 dark:border-stone-700'}`}
+                   className={`w-full px-4 py-3 rounded-xl border bg-white dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory ${phoneError ? 'border-red-500 dark:border-red-400' : 'border-soft-beige/60 dark:border-stone-700'}`}
                    placeholder="+91 00000 00000"
                  />
                  {phoneError && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{phoneError}</p>}
@@ -320,7 +320,7 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="w-full px-4 py-3 pr-12 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                      className="w-full px-4 py-3 pr-12 rounded-xl border border-soft-beige/60 dark:border-stone-700 bg-white dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
                       placeholder="Enter your password"
                     />
                    <button
@@ -348,7 +348,7 @@ export default function AuthModal({ isOpen, onClose, defaultTab = 'signin' }: Au
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full btn-primary rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

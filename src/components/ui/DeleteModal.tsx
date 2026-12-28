@@ -25,8 +25,8 @@ export default function DeleteModal({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white dark:bg-stone-900 rounded-xl shadow-2xl w-full max-w-md border border-soft-beige/30 dark:border-stone-800">
+      <div className="modal-backdrop absolute inset-0 bg-black/55 backdrop-blur-sm" onClick={onClose} />
+      <div className="modal-panel relative bg-white dark:bg-stone-900 rounded-2xl shadow-2xl w-full max-w-md border border-soft-beige/40 dark:border-stone-800 overflow-hidden">
         <div className="p-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0">

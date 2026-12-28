@@ -8,7 +8,7 @@ export default function CorporateSection() {
     <section className="section-padding bg-charcoal text-ivory dark:bg-obsidian dark:text-stone-200 relative overflow-hidden transition-colors duration-300">
       <div className="absolute inset-0 opacity-10">
         <img
-          src="https://picsum.photos/seed/corporate-gifting/1920/1080"
+          src="/images/hero-corporate.jpg"
           alt=""
           className="w-full h-full object-cover"
           aria-hidden="true"
@@ -44,8 +44,8 @@ export default function CorporateSection() {
           
           <div className="relative aspect-[4/5] bg-ivory/5 dark:bg-stone-800/50 p-4 hidden lg:block">
             <img
-              src="https://picsum.photos/seed/corporate-gift/800/800"
-              alt="Corporate gifting"
+              src="/images/journal-pen-set.jpg"
+              alt="Curated corporate gift box with emerald leather journal and brass pen"
               className="w-full h-full object-cover"
             />
           </div>

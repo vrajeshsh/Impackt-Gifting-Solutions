@@ -41,7 +41,7 @@ export const siteContent = {
     subheadline: "Thoughtfully curated gifts for life's special moments, celebrations, and the people who matter.",
     primaryCta: 'Shop Gifts',
     secondaryCta: 'Corporate Gifting',
-    image: 'https://picsum.photos/seed/hero-gifting/1920/1080',
+    image: '/images/hero-festive.jpg',
   },
   about: {
     paragraphs: [
@@ -93,6 +93,6 @@ export const siteContent = {
   social: {
     facebook: 'https://www.facebook.com/impacktgiftingsolutions',
     instagram: 'https://www.instagram.com/impacktgiftingsolutions/',
-    linkedin: 'https://www.linkedin.com/company/impackt-gifting-solutions',
+    pinterest: 'https://www.pinterest.com/impacktgiftingsolutions/',
   },
 };

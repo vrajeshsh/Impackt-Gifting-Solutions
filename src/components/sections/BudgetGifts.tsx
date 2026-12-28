@@ -3,6 +3,7 @@
 import { useProducts } from '@/hooks/useShopData';
 import ProductCard from '@/components/products/ProductCard';
 import Link from 'next/link';
+import { RevealBlock, StaggerRevealGrid } from '@/components/ui/MotionPrimitives';
 
 export default function BudgetGifts() {
   const { products, loading } = useProducts();
@@ -15,7 +16,7 @@ export default function BudgetGifts() {
   return (
     <section className="section-padding bg-cream/30 dark:bg-stone-900/30 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
+        <RevealBlock className="text-center mb-16">
           <p className="text-accent text-sm font-medium uppercase tracking-[0.3em] mb-4">
             Value Picks
           </p>
@@ -25,18 +26,19 @@ export default function BudgetGifts() {
           <p className="text-warm-gray dark:text-stone-400 text-lg max-w-2xl mx-auto font-light">
             Thoughtful gifts that fit every budget. Perfect for corporate bulk orders and personal gifting alike.
           </p>
-        </div>
+        </RevealBlock>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <StaggerRevealGrid
+          itemCount={budgetProducts.length}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+        >
           {budgetProducts.map((product) => (
-            <div key={product.id} className="relative">
-              <ProductCard product={product} />
-            </div>
+            <ProductCard key={product.id} product={product} />
           ))}
-        </div>
+        </StaggerRevealGrid>
 
         <div className="mt-12 text-center">
-          <Link href="/shop?price=under-250" className="btn-secondary">View All Budget Gifts</Link>
+          <Link href="/shop?price=under-250" className="btn-secondary rounded-lg">View All Budget Gifts</Link>
         </div>
       </div>
     </section>

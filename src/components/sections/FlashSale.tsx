@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useProducts } from '@/hooks/useShopData';
 import ProductCard from '@/components/products/ProductCard';
 import { Timer } from 'lucide-react';
+import { ParallaxLayer, RevealBlock, StaggerRevealGrid } from '@/components/ui/MotionPrimitives';
 
 export default function FlashSale() {
   const [timeLeft, setTimeLeft] = useState({ hours: 5, minutes: 22, seconds: 18 });
@@ -38,11 +39,18 @@ export default function FlashSale() {
   if (!loading && flashProducts.length === 0) return null;
 
   return (
-    <section className="section-padding bg-charcoal text-ivory">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+    <section className="relative section-padding bg-charcoal text-ivory overflow-hidden">
+      <ParallaxLayer speed={-45} className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-accent/15 blur-3xl">
+        <div className="w-full h-full" />
+      </ParallaxLayer>
+      <ParallaxLayer speed={55} className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-deep-emerald/35 blur-3xl">
+        <div className="w-full h-full" />
+      </ParallaxLayer>
+
+      <div className="relative max-w-7xl mx-auto px-6">
+        <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
-            <p className="text-accent text-sm font-medium uppercase tracking-[0.3em] mb-4">
+            <p className="text-warm-gold text-sm font-medium uppercase tracking-[0.3em] mb-4">
               Limited Time
             </p>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-ivory mb-4">
@@ -52,33 +60,29 @@ export default function FlashSale() {
               Grab exclusive deals before they are gone. While stocks last.
             </p>
           </div>
-          <div className="flex items-center gap-3 mt-6 md:mt-0">
-            <Timer className="w-6 h-6 text-accent" />
+          <div className="flex items-center gap-3 mt-6 md:mt-0 glass-dark rounded-2xl px-4 py-3">
+            <Timer className="w-5 h-5 text-warm-gold" />
             <div className="flex items-center gap-2">
-              <span className="bg-ivory/10 px-3 py-2 rounded text-xl font-display">{pad(timeLeft.hours)}</span>
-              <span className="text-2xl">:</span>
-              <span className="bg-ivory/10 px-3 py-2 rounded text-xl font-display">{pad(timeLeft.minutes)}</span>
-              <span className="text-2xl">:</span>
-              <span className="bg-ivory/10 px-3 py-2 rounded text-xl font-display">{pad(timeLeft.seconds)}</span>
+              <span className="bg-ivory/10 border border-white/10 px-3 py-1.5 rounded-lg text-xl font-display">{pad(timeLeft.hours)}</span>
+              <span className="text-2xl text-ivory/70">:</span>
+              <span className="bg-ivory/10 border border-white/10 px-3 py-1.5 rounded-lg text-xl font-display">{pad(timeLeft.minutes)}</span>
+              <span className="text-2xl text-ivory/70">:</span>
+              <span className="bg-ivory/10 border border-white/10 px-3 py-1.5 rounded-lg text-xl font-display">{pad(timeLeft.seconds)}</span>
             </div>
           </div>
-        </div>
+        </RevealBlock>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <StaggerRevealGrid
+          itemCount={flashProducts.length}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6"
+        >
           {flashProducts.map((product) => (
-            <div key={product.id} className="relative">
-              {product.discount && (
-                <span className="absolute top-2 left-2 z-10 bg-accent text-ivory text-xs px-2 py-1 font-medium">
-                  {product.discount}% OFF
-                </span>
-              )}
-              <ProductCard product={product} />
-            </div>
+            <ProductCard key={product.id} product={product} />
           ))}
-        </div>
+        </StaggerRevealGrid>
 
         <div className="mt-12 text-center">
-          <Link href="/shop" className="btn-secondary border-ivory text-ivory hover:bg-ivory hover:text-charcoal">
+          <Link href="/shop" className="btn-secondary rounded-lg border-ivory text-ivory hover:bg-ivory hover:text-charcoal">
             View All Deals
           </Link>
         </div>

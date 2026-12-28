@@ -29,16 +29,20 @@ export default function BlogPage() {
         <div className="container-custom">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { title: '10 Thoughtful Corporate Gifts for Your Team', category: 'Corporate Gifting', date: 'Aug 10, 2026', readTime: '5 min read' },
-              { title: 'The Ultimate Diwali Gifting Guide 2026', category: 'Festival Gifts', date: 'Aug 5, 2026', readTime: '7 min read' },
-              { title: 'Personalized Gifts That Truly Matter', category: 'Personalized Gifts', date: 'Jul 28, 2026', readTime: '4 min read' },
-              { title: 'Client Appreciation Gifts That Build Relationships', category: 'Corporate Gifting', date: 'Jul 20, 2026', readTime: '6 min read' },
-              { title: 'Birthday Gifts for Every Personality', category: 'Birthday Gifts', date: 'Jul 15, 2026', readTime: '5 min read' },
-              { title: 'Onboarding Kits That Welcome New Employees', category: 'Employee Gifts', date: 'Jul 10, 2026', readTime: '4 min read' },
+              { title: '10 Thoughtful Corporate Gifts for Your Team', category: 'Corporate Gifting', date: 'Aug 10, 2026', readTime: '5 min read', image: '/images/hero-corporate.jpg' },
+              { title: 'The Ultimate Diwali Gifting Guide 2026', category: 'Festival Gifts', date: 'Aug 5, 2026', readTime: '7 min read', image: '/images/festive-hamper.jpg' },
+              { title: 'Personalized Gifts That Truly Matter', category: 'Personalized Gifts', date: 'Jul 28, 2026', readTime: '4 min read', image: '/images/journal-pen-set.jpg' },
+              { title: 'Client Appreciation Gifts That Build Relationships', category: 'Corporate Gifting', date: 'Jul 20, 2026', readTime: '6 min read', image: '/images/hero-executive.jpg' },
+              { title: 'Birthday Gifts for Every Personality', category: 'Birthday Gifts', date: 'Jul 15, 2026', readTime: '5 min read', image: '/images/copper-bottle.jpg' },
+              { title: 'Onboarding Kits That Welcome New Employees', category: 'Employee Gifts', date: 'Jul 10, 2026', readTime: '4 min read', image: '/images/laptop-bag.jpg' },
             ].map((post) => (
               <article key={post.title} className="group cursor-pointer">
-                <div className="aspect-[16/10] bg-cream mb-6 overflow-hidden">
-                  <div className="w-full h-full bg-gradient-to-br from-soft-beige/50 to-cream group-hover:scale-105 transition-transform duration-1000" />
+                <div className="aspect-[16/10] bg-cream rounded-xl mb-6 overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
                 </div>
                 <p className="text-accent text-sm font-medium mb-3 uppercase tracking-wider">{post.category}</p>
                 <h3 className="font-display text-xl text-charcoal mb-3 group-hover:text-accent transition-colors duration-300">{post.title}</h3>

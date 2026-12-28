@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
@@ -15,7 +16,7 @@ export default function Newsletter() {
   return (
     <section className="section-padding bg-cream/50 dark:bg-stone-900/30 transition-colors duration-300">
       <div className="container-custom">
-        <div className="max-w-2xl mx-auto text-center">
+        <RevealBlock className="glass-surface rounded-3xl p-10 md:p-16 max-w-3xl mx-auto text-center">
           <p className="text-accent text-sm font-medium uppercase tracking-[0.3em] mb-6">
             Stay Connected
           </p>
@@ -36,12 +37,12 @@ export default function Newsletter() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 required
-                className="flex-1 px-6 py-4 bg-ivory dark:bg-stone-800 border border-soft-beige/50 dark:border-stone-700 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
+                className="flex-1 px-6 py-4 rounded-lg bg-ivory/90 dark:bg-stone-800/90 border border-soft-beige/60 dark:border-stone-700 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory"
               />
-              <button type="submit" className="btn-primary whitespace-nowrap">Subscribe</button>
+              <button type="submit" className="btn-primary rounded-lg whitespace-nowrap">Subscribe</button>
             </form>
           )}
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );
