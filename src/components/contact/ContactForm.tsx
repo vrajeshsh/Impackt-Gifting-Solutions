@@ -1,9 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
-
-const RECIPIENT_EMAIL = 'vrajeshshah13@gmail.com';
+import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function ContactForm() {
   const [name, setName] = useState('');
@@ -11,41 +9,55 @@ export default function ContactForm() {
   const [phone, setPhone] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+    setSuccess(false);
 
-    const bodyLines = [
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
-      `Phone: ${phone.trim() || 'Not provided'}`,
-      '',
-      message.trim(),
-    ].join('\n');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, subject, message }),
+      });
 
-    const mailtoUrl = `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(
-      `[Impackt Gifting] ${subject.trim()}`
-    )}&body=${encodeURIComponent(bodyLines)}`;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data?.error || 'Could not send your message. Please try again.');
+        return;
+      }
 
-    window.location.href = mailtoUrl;
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setPhone('');
-    setSubject('');
-    setMessage('');
+      setSuccess(true);
+      setName('');
+      setEmail('');
+      setPhone('');
+      setSubject('');
+      setMessage('');
+    } catch {
+      setError('Network error. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {submitted && (
+      {success && (
         <div className="flex items-start gap-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-sm text-emerald-900 dark:text-emerald-200">
           <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-          <span>
-            Your email app has been opened with your message addressed to{' '}
-            <strong className="font-medium">{RECIPIENT_EMAIL}</strong>.
-          </span>
+          <span>Thank you! Your message has been sent and we will get back to you shortly.</span>
+        </div>
+      )}
+
+      {error && (
+        <div className="flex items-start gap-3 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-4 text-sm text-red-800 dark:text-red-200">
+          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <span>{error}</span>
         </div>
       )}
 
@@ -102,9 +114,17 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="btn-primary rounded-xl dark:bg-warm-gold dark:text-charcoal dark:hover:bg-ivory"
+        disabled={submitting}
+        className="btn-primary rounded-xl dark:bg-warm-gold dark:text-charcoal dark:hover:bg-ivory disabled:opacity-60"
       >
-        Send Message
+        {submitting ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin" />
+            Sending...
+          </>
+        ) : (
+          'Send Message'
+        )}
       </button>
     </form>
   );
