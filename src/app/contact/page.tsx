@@ -1,6 +1,7 @@
 ﻿import { siteContent } from '@/data/content';
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram } from 'lucide-react';
 import { Metadata } from 'next';
+import ContactForm from '@/components/contact/ContactForm';
 
 export const generateMetadata = (): Metadata => {
   return {
@@ -65,31 +66,7 @@ export default function ContactPage() {
               <h2 className="font-display text-3xl md:text-4xl text-charcoal dark:text-ivory mb-8">
                 Send us a message
               </h2>
-              <form className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Name *</label>
-                    <input type="text" required className="w-full px-4 py-3 rounded-xl border border-soft-beige dark:border-stone-700 bg-ivory dark:bg-stone-800 text-charcoal dark:text-ivory placeholder:text-stone-400 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors text-sm" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Email *</label>
-                    <input type="email" required className="w-full px-4 py-3 rounded-xl border border-soft-beige dark:border-stone-700 bg-ivory dark:bg-stone-800 text-charcoal dark:text-ivory placeholder:text-stone-400 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Phone</label>
-                  <input type="tel" className="w-full px-4 py-3 rounded-xl border border-soft-beige dark:border-stone-700 bg-ivory dark:bg-stone-800 text-charcoal dark:text-ivory placeholder:text-stone-400 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors text-sm" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Subject *</label>
-                  <input type="text" required className="w-full px-4 py-3 rounded-xl border border-soft-beige dark:border-stone-700 bg-ivory dark:bg-stone-800 text-charcoal dark:text-ivory placeholder:text-stone-400 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors text-sm" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-charcoal dark:text-ivory">Message *</label>
-                  <textarea rows={5} required className="w-full px-4 py-3 rounded-xl border border-soft-beige dark:border-stone-700 bg-ivory dark:bg-stone-800 text-charcoal dark:text-ivory placeholder:text-stone-400 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors resize-none text-sm" />
-                </div>
-                <button type="submit" className="btn-primary rounded-xl dark:bg-warm-gold dark:text-charcoal dark:hover:bg-ivory">Send Message</button>
-              </form>
+              <ContactForm />
             </div>
             
             <div className="space-y-6">
