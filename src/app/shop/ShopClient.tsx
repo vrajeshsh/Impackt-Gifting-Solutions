@@ -68,31 +68,33 @@ export default function ShopClient() {
 
   return (
     <div className="min-h-screen bg-ivory dark:bg-obsidian transition-colors duration-300">
-      <div className="bg-cream/50 dark:bg-stone-900/50 py-20 md:py-28 px-6">
-        <div className="max-w-7xl mx-auto">
-          <p className="text-accent text-sm font-medium uppercase tracking-[0.3em] mb-4">
+      <section className="relative bg-charcoal text-ivory py-20 md:py-28 px-6 overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-warm-gold/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-deep-emerald/40 blur-3xl" />
+        <div className="relative max-w-7xl mx-auto">
+          <p className="text-warm-gold text-sm font-medium uppercase tracking-[0.3em] mb-4">
             Our Collection
           </p>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-charcoal dark:text-ivory mb-4">
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-ivory mb-4">
             Shop
           </h1>
-          <p className="text-warm-gray dark:text-stone-400 text-lg font-light max-w-xl">
+          <p className="text-ivory/80 text-lg font-light max-w-xl">
             Discover our collection of premium gifts for every occasion
           </p>
         </div>
-      </div>
+      </section>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden flex items-center gap-2 text-sm font-medium text-charcoal dark:text-ivory"
+              className="lg:hidden flex items-center gap-2 text-sm font-medium text-charcoal dark:text-ivory bg-white dark:bg-stone-900 border border-soft-beige/70 dark:border-stone-800 px-4 py-2 rounded-xl"
             >
               <SlidersHorizontal className="w-4 h-4" />
               {showFilters ? 'Hide' : 'Filters'}
             </button>
-            <span className="text-warm-gray dark:text-stone-400 text-sm font-light">
+            <span className="text-stone-700 dark:text-stone-300 text-sm font-medium">
               {loading ? 'Loading...' : `${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}`}
             </span>
           </div>
@@ -101,7 +103,7 @@ export default function ShopClient() {
             {hasFilters && (
               <button
                 onClick={clearAll}
-                className="flex items-center gap-1 text-sm text-accent hover:text-charcoal dark:hover:text-ivory transition-colors font-medium"
+                className="flex items-center gap-1 text-sm text-accent dark:text-warm-gold hover:text-charcoal dark:hover:text-ivory transition-colors font-medium"
               >
                 <X className="w-4 h-4" />
                 Clear all
@@ -113,16 +115,16 @@ export default function ShopClient() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search products..."
-                className="pl-10 pr-4 py-2.5 border border-soft-beige/50 dark:border-stone-700 bg-ivory dark:bg-stone-800 focus:outline-none focus:border-accent transition-colors text-sm text-charcoal dark:text-ivory w-64"
+                className="pl-10 pr-4 py-2.5 rounded-xl border border-soft-beige dark:border-stone-700 bg-white dark:bg-stone-900 focus:outline-none focus:border-deep-emerald dark:focus:border-warm-gold transition-colors text-sm text-charcoal dark:text-ivory placeholder:text-stone-400 w-64 shadow-sm"
               />
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-warm-gray dark:text-stone-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500 dark:text-stone-400" />
             </div>
           </div>
         </div>
 
-        <div className="flex gap-16">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-12">
           <aside className={`${showFilters ? 'block' : 'hidden'} lg:block w-full lg:w-64 flex-shrink-0`}>
-            <div className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto max-h-[60vh] overflow-y-auto bg-white dark:bg-stone-900 border border-soft-beige/30 dark:border-stone-800 p-6 rounded-sm">
+            <div className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto max-h-[60vh] overflow-y-auto bg-white dark:bg-stone-900 border border-soft-beige/70 dark:border-stone-800 shadow-sm p-6 rounded-2xl">
               <ProductFilters
                 selectedCategory={selectedCategory}
                 selectedOccasion={selectedOccasion}

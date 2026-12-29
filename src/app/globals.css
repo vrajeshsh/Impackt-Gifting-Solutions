@@ -33,11 +33,11 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-charcoal text-ivory px-8 py-4 text-sm font-medium tracking-wide uppercase hover:bg-accent transition-all duration-500 ease-out inline-flex items-center justify-center gap-2;
+    @apply bg-charcoal text-ivory dark:bg-warm-gold dark:text-charcoal px-8 py-4 text-sm font-medium tracking-wide uppercase hover:bg-accent dark:hover:bg-ivory transition-all duration-300 ease-out inline-flex items-center justify-center gap-2;
   }
   
   .btn-secondary {
-    @apply border border-charcoal text-charcoal px-8 py-4 text-sm font-medium tracking-wide uppercase hover:bg-charcoal hover:text-ivory transition-all duration-500 ease-out inline-flex items-center justify-center gap-2;
+    @apply border border-charcoal text-charcoal dark:border-ivory/70 dark:text-ivory px-8 py-4 text-sm font-medium tracking-wide uppercase hover:bg-charcoal hover:text-ivory dark:hover:bg-ivory dark:hover:text-charcoal transition-all duration-300 ease-out inline-flex items-center justify-center gap-2;
   }
 
   .section-padding {

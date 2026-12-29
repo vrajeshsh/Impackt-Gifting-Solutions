@@ -176,18 +176,16 @@ const secondaryButtonClass =
 function ActionButtons({
   item,
   onEdit,
-  onStock,
-  onHistory,
   onDelete,
 }: {
   item: InventoryItem;
   onEdit: (item: InventoryItem) => void;
-  onStock: (item: InventoryItem) => void;
-  onHistory: (item: InventoryItem) => void;
+  onStock?: (item: InventoryItem) => void;
+  onHistory?: (item: InventoryItem) => void;
   onDelete: (item: InventoryItem) => void;
 }) {
   const buttonClass =
-    'rounded-lg p-2 text-warm-gray dark:text-stone-400 transition-colors hover:bg-cream hover:text-accent dark:hover:bg-stone-800 dark:hover:text-ivory';
+    'rounded-lg p-2 text-stone-500 dark:text-stone-400 transition-colors hover:bg-cream hover:text-charcoal dark:hover:bg-stone-800 dark:hover:text-ivory';
 
   return (
     <div className="flex items-center justify-end gap-1">
@@ -199,24 +197,6 @@ function ActionButtons({
         aria-label={`Edit ${item.title}`}
       >
         <Pencil className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
-        onClick={() => onStock(item)}
-        className={buttonClass}
-        title="Update stock"
-        aria-label={`Update stock for ${item.title}`}
-      >
-        <ArrowUpDown className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
-        onClick={() => onHistory(item)}
-        className={buttonClass}
-        title="History"
-        aria-label={`History for ${item.title}`}
-      >
-        <Clock className="w-4 h-4" />
       </button>
       <button
         type="button"
@@ -397,20 +377,6 @@ function ProductModal({
               </div>
 
               <div>
-                <label className={labelClass} htmlFor="inventory-sku">
-                  SKU
-                </label>
-                <input
-                  id="inventory-sku"
-                  className={inputClass}
-                  value={form.sku}
-                  onChange={(event) => update('sku', event.target.value)}
-                  placeholder="e.g. DRK-STN-001"
-                  maxLength={64}
-                />
-              </div>
-
-              <div>
                 <label className={labelClass} htmlFor="inventory-category">
                   Category
                 </label>
@@ -527,20 +493,6 @@ function ProductModal({
                   />
                 </div>
               ) : null}
-            </div>
-
-            <div>
-              <label className={labelClass} htmlFor="inventory-description">
-                Description
-              </label>
-              <textarea
-                id="inventory-description"
-                className={`${inputClass} min-h-[100px] resize-y`}
-                value={form.description}
-                onChange={(event) => update('description', event.target.value)}
-                placeholder="Short product description"
-                maxLength={5000}
-              />
             </div>
 
             <div>
@@ -1530,31 +1482,30 @@ export default function InventoryAdminClient({
     !capabilities.audit;
 
   return (
-    <div className="min-h-screen bg-ivory dark:bg-obsidian text-charcoal dark:text-ivory overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-10">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-6">
+    <div className="min-h-screen bg-ivory dark:bg-obsidian text-charcoal dark:text-ivory overflow-x-hidden transition-colors duration-300">
+      <section className="relative bg-charcoal text-ivory py-12 md:py-16 px-4 sm:px-6 overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-warm-gold/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-deep-emerald/40 blur-3xl" />
+        <div className="relative max-w-7xl mx-auto flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-warm-gray dark:text-stone-400 hover:text-accent transition-colors mb-3"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-ivory/70 hover:text-warm-gold transition-colors mb-4"
             >
-              <ArrowLeft className="w-4 h-4" />
-              Back to site
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back to storefront
             </Link>
-            <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-charcoal text-ivory dark:bg-ivory dark:text-charcoal">
-                <Package className="w-5 h-5" />
-              </div>
-              <div>
-                <h1 className="text-2xl md:text-3xl font-display">
-                  Inventory Management
-                </h1>
-                <p className="text-sm text-warm-gray dark:text-stone-400 mt-1">
-                  {user.email || 'Admin'}
-                  {profile?.full_name ? ` · ${profile.full_name}` : ''}
-                </p>
-              </div>
-            </div>
+            <p className="text-warm-gold text-xs font-medium uppercase tracking-[0.3em] mb-2">
+              Admin Workspace
+            </p>
+            <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-ivory">
+              Inventory Management
+            </h1>
+            <p className="text-sm text-ivory/75 mt-2">
+              {user.email || 'Admin'}
+              {profile?.full_name ? ` · ${profile.full_name}` : ''}
+              {lastUpdated ? ` · Updated ${lastUpdated.toLocaleTimeString('en-IN')}` : ''}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -1562,7 +1513,7 @@ export default function InventoryAdminClient({
               type="button"
               onClick={() => loadItems()}
               disabled={refreshing}
-              className={secondaryButtonClass}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-ivory backdrop-blur-sm transition-colors hover:bg-white/20 disabled:opacity-60"
             >
               <RefreshCw
                 className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`}
@@ -1572,7 +1523,7 @@ export default function InventoryAdminClient({
             <button
               type="button"
               onClick={() => setModal({ type: 'create' })}
-              className={primaryButtonClass}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ivory px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:bg-warm-gold"
             >
               <Plus className="w-4 h-4" />
               Add Item
@@ -1580,16 +1531,19 @@ export default function InventoryAdminClient({
             <button
               type="button"
               onClick={handleSignOut}
-              className={secondaryButtonClass}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-medium text-ivory/85 transition-colors hover:bg-white/10 hover:text-ivory"
               title="Sign out"
             >
               Sign out
             </button>
           </div>
         </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10">
 
         {advancedDisabled && (
-          <div className="mb-6 flex gap-3 rounded-sm border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-amber-900 dark:text-amber-100">
+          <div className="mb-6 flex gap-3 rounded-2xl border border-amber-300/70 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 p-4 text-amber-900 dark:text-amber-100 shadow-sm">
             <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
             <div className="text-sm">
               <p className="font-semibold">
@@ -1609,7 +1563,7 @@ export default function InventoryAdminClient({
         )}
 
         {loadError && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-4 text-red-800 dark:text-red-200">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-4 text-red-800 dark:text-red-200 shadow-sm">
             <p className="text-sm">{loadError}</p>
             <button
               type="button"
@@ -1621,52 +1575,87 @@ export default function InventoryAdminClient({
           </div>
         )}
 
-        {lastUpdated && (
-          <p className="mb-4 text-xs text-warm-gray dark:text-stone-500">
-            Last updated {lastUpdated.toLocaleTimeString('en-IN')} · Auto-refreshes
-            every 60 seconds
-          </p>
+        {(stats.out > 0 || stats.low > 0) && (
+          <div className={`mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 shadow-sm ${
+            stats.out > 0
+              ? 'border-red-200/80 dark:border-red-900/60 bg-red-50/90 dark:bg-red-950/35 text-red-900 dark:text-red-100'
+              : 'border-amber-200/80 dark:border-amber-900/60 bg-amber-50/90 dark:bg-amber-950/35 text-amber-900 dark:text-amber-100'
+          }`}>
+            <div className="flex items-center gap-3 text-sm font-medium">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>
+                {stats.out > 0 ? `${stats.out} out of stock` : ''}
+                {stats.out > 0 && stats.low > 0 ? ' · ' : ''}
+                {stats.low > 0 ? `${stats.low} running low` : ''}
+                {' '}— restock soon to avoid missed orders.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setStatusFilter(
+                  statusFilter === 'out' || statusFilter === 'low'
+                    ? 'all'
+                    : stats.out > 0
+                      ? 'out'
+                      : 'low'
+                )
+              }
+              className="rounded-lg bg-white/80 dark:bg-stone-900/80 px-3 py-1.5 text-xs font-semibold text-charcoal dark:text-ivory border border-black/10 dark:border-white/10 hover:bg-white dark:hover:bg-stone-800 transition-colors"
+            >
+              {statusFilter === 'out' || statusFilter === 'low' ? 'Show all' : 'View items'}
+            </button>
+          </div>
         )}
 
-        <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <div className="rounded-sm border border-soft-beige/40 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
-            <div className="flex items-center gap-2 text-warm-gray dark:text-stone-400">
-              <Package className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wide">Items</span>
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <button
+            type="button"
+            onClick={() => setStatusFilter('all')}
+            className={`text-left rounded-2xl border bg-white dark:bg-stone-900 p-5 shadow-sm transition-all duration-200 hover:border-accent/50 dark:hover:border-warm-gold/40 ${statusFilter === 'all' ? 'border-deep-emerald/40 dark:border-warm-gold/50 ring-1 ring-deep-emerald/15 dark:ring-warm-gold/20' : 'border-soft-beige/70 dark:border-stone-800'}`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500 dark:text-stone-400">Total Items</span>
+              <span className="w-8 h-8 rounded-lg bg-deep-emerald/10 dark:bg-warm-gold/15 flex items-center justify-center text-deep-emerald dark:text-warm-gold">
+                <Package className="w-4 h-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-medium">{formatNumber(stats.total)}</p>
-          </div>
-          <div className="rounded-sm border border-soft-beige/40 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
-            <div className="flex items-center gap-2 text-warm-gray dark:text-stone-400">
-              <ArrowUpDown className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wide">Units</span>
+            <p className="mt-3 text-2xl md:text-3xl font-semibold tracking-tight tabular-nums text-charcoal dark:text-ivory">{formatNumber(stats.total)}</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setStatusFilter(stats.out > 0 ? 'out' : 'low')}
+            className={`text-left rounded-2xl border bg-white dark:bg-stone-900 p-5 shadow-sm transition-all duration-200 hover:border-amber-400/60 ${(statusFilter === 'low' || statusFilter === 'out') ? 'border-amber-400/70 ring-1 ring-amber-400/20' : 'border-soft-beige/70 dark:border-stone-800'}`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500 dark:text-stone-400">Low / Out</span>
+              <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${stats.out > 0 ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400' : stats.low > 0 ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400' : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'}`}>
+                <AlertTriangle className="w-4 h-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-medium">{formatNumber(stats.units)}</p>
-          </div>
-          <div className="rounded-sm border border-soft-beige/40 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
-            <div className="flex items-center gap-2 text-warm-gray dark:text-stone-400">
-              <Clock className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wide">Low / Out</span>
-            </div>
-            <p className="mt-2 text-2xl font-medium">
+            <p className="mt-3 text-2xl md:text-3xl font-semibold tracking-tight tabular-nums text-charcoal dark:text-ivory">
               {formatNumber(stats.low)}
-              <span className="text-sm font-normal text-warm-gray dark:text-stone-400">
+              <span className="text-base font-normal text-stone-500 dark:text-stone-400">
                 {' '}
                 / {formatNumber(stats.out)}
               </span>
             </p>
-          </div>
-          <div className="rounded-sm border border-soft-beige/40 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
-            <div className="flex items-center gap-2 text-warm-gray dark:text-stone-400">
-              <Package className="w-4 h-4" />
-              <span className="text-xs uppercase tracking-wide">Inventory value</span>
+          </button>
+
+          <div className="rounded-2xl border border-soft-beige/70 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500 dark:text-stone-400">Inventory Value</span>
+              <span className="w-8 h-8 rounded-lg bg-deep-emerald/10 dark:bg-warm-gold/15 flex items-center justify-center text-deep-emerald dark:text-warm-gold text-sm font-semibold">
+                ₹
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-medium">{formatINR(stats.value)}</p>
+            <p className="mt-3 text-2xl md:text-3xl font-semibold tracking-tight tabular-nums text-charcoal dark:text-ivory">{formatINR(stats.value)}</p>
           </div>
         </div>
 
-        <div className="mb-4 rounded-sm border border-soft-beige/40 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-6">
+        <div className="mb-5 rounded-2xl border border-soft-beige/70 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-sm">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
             <div className="xl:col-span-2">
               <label className={labelClass} htmlFor="inventory-search">
                 Search
@@ -1678,7 +1667,7 @@ export default function InventoryAdminClient({
                   className={`${inputClass} pl-9`}
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Name, SKU, or ID"
+                  placeholder="Search by product name"
                 />
               </div>
             </div>
@@ -1703,26 +1692,6 @@ export default function InventoryAdminClient({
             </div>
 
             <div>
-              <label className={labelClass} htmlFor="inventory-status-filter">
-                Status
-              </label>
-              <select
-                id="inventory-status-filter"
-                className={inputClass}
-                value={statusFilter}
-                onChange={(event) =>
-                  setStatusFilter(event.target.value as 'all' | StockStatus)
-                }
-              >
-                <option value="all">All statuses</option>
-                <option value="in">In Stock</option>
-                <option value="low">Low Stock</option>
-                <option value="out">Out of Stock</option>
-                <option value="inactive">Inactive</option>
-              </select>
-            </div>
-
-            <div>
               <label className={labelClass} htmlFor="inventory-sort">
                 Sort by
               </label>
@@ -1737,23 +1706,6 @@ export default function InventoryAdminClient({
                 <option value="stock">Stock</option>
                 <option value="category">Category</option>
                 <option value="price">Price</option>
-              </select>
-            </div>
-
-            <div>
-              <label className={labelClass} htmlFor="inventory-order">
-                Order
-              </label>
-              <select
-                id="inventory-order"
-                className={inputClass}
-                value={sortOrder}
-                onChange={(event) =>
-                  setSortOrder(event.target.value as 'asc' | 'desc')
-                }
-              >
-                <option value="desc">Descending</option>
-                <option value="asc">Ascending</option>
               </select>
             </div>
           </div>
@@ -1774,7 +1726,7 @@ export default function InventoryAdminClient({
         </div>
 
         {selectedIds.size > 0 && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-sm bg-charcoal px-4 py-3 text-ivory dark:bg-ivory dark:text-charcoal">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-charcoal px-5 py-3.5 text-ivory shadow-sm dark:bg-stone-900 dark:border dark:border-stone-800">
             <p className="text-sm">
               {selectedIds.size} item{selectedIds.size === 1 ? '' : 's'} selected
             </p>
@@ -1849,12 +1801,12 @@ export default function InventoryAdminClient({
           </div>
         ) : (
           <>
-            <div className="hidden w-full overflow-hidden rounded-sm border border-soft-beige/40 dark:border-stone-800 bg-white dark:bg-stone-900 md:block">
+            <div className="hidden w-full overflow-hidden rounded-2xl border border-soft-beige/70 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm md:block">
               <div className="w-full overflow-x-auto">
-                <table className="min-w-[1100px] w-full text-sm">
+                <table className="min-w-[820px] w-full text-sm">
                   <thead>
-                    <tr className="border-b border-soft-beige/40 dark:border-stone-700 bg-cream/60 dark:bg-stone-800/60 text-left text-xs uppercase tracking-wide text-warm-gray dark:text-stone-400">
-                      <th className="w-10 px-4 py-3">
+                    <tr className="border-b border-soft-beige/50 dark:border-stone-700 bg-cream/60 dark:bg-stone-800/60 text-left text-xs font-semibold uppercase tracking-[0.08em] text-stone-500 dark:text-stone-400">
+                      <th className="w-10 px-4 py-3.5">
                         <input
                           type="checkbox"
                           checked={allVisibleSelected}
@@ -1863,15 +1815,13 @@ export default function InventoryAdminClient({
                           className="h-4 w-4 accent-[#A67B5B]"
                         />
                       </th>
-                      <th className="px-4 py-3">Image</th>
-                      <th className="px-4 py-3">Product</th>
-                      <th className="px-4 py-3">Category</th>
-                      <th className="px-4 py-3">Description</th>
-                      <th className="px-4 py-3 text-right">Stock</th>
-                      <th className="px-4 py-3 text-right">Price</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-4 py-3">Updated</th>
-                      <th className="px-4 py-3 text-right">Actions</th>
+                      <th className="px-4 py-3.5">Image</th>
+                      <th className="px-4 py-3.5">Product</th>
+                      <th className="px-4 py-3.5">Category</th>
+                      <th className="px-4 py-3.5 text-right">Stock</th>
+                      <th className="px-4 py-3.5 text-right">Price</th>
+                      <th className="px-4 py-3.5">Updated</th>
+                      <th className="px-4 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1894,7 +1844,7 @@ export default function InventoryAdminClient({
                             selected ? 'ring-2 ring-inset ring-accent/60' : ''
                           }`}
                         >
-                          <td className="px-4 py-3">
+                          <td className="px-4 py-3.5">
                             <input
                               type="checkbox"
                               checked={selected}
@@ -1903,8 +1853,8 @@ export default function InventoryAdminClient({
                               className="h-4 w-4 accent-[#A67B5B]"
                             />
                           </td>
-                          <td className="px-4 py-3">
-                            <div className="h-12 w-16 overflow-hidden rounded border border-soft-beige/40 dark:border-stone-700 bg-cream dark:bg-stone-800">
+                          <td className="px-4 py-3.5">
+                            <div className="h-12 w-14 overflow-hidden rounded-lg border border-soft-beige/50 dark:border-stone-700 bg-cream dark:bg-stone-800">
                               {item.image_url ? (
                                 <img
                                   src={item.image_url}
@@ -1912,75 +1862,73 @@ export default function InventoryAdminClient({
                                   className="h-full w-full object-cover"
                                 />
                               ) : (
-                                <div className="flex h-full w-full items-center justify-center text-warm-gray dark:text-stone-500">
+                                <div className="flex h-full w-full items-center justify-center text-stone-400 dark:text-stone-500">
                                   <Package className="w-5 h-5" />
                                 </div>
                               )}
                             </div>
                           </td>
-                          <td className="max-w-[280px] px-4 py-3">
-                            <p className="font-medium text-charcoal dark:text-ivory truncate">
-                              {item.title}
-                            </p>
-                            <p className="mt-0.5 text-xs text-warm-gray dark:text-stone-400">
-                              {item.sku || 'No SKU'} · #{item.id.slice(0, 8)}
-                            </p>
+                          <td className="max-w-[280px] px-4 py-3.5">
+                            <div className="flex items-center gap-2.5">
+                              {(status === 'out' || status === 'low') && (
+                                <span
+                                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                                    status === 'out' ? 'bg-red-500' : 'bg-amber-500'
+                                  }`}
+                                  title={status === 'out' ? 'Out of stock' : 'Running low'}
+                                />
+                              )}
+                              <p className="font-semibold text-charcoal dark:text-ivory truncate">
+                                {item.title}
+                              </p>
+                            </div>
                           </td>
-                          <td className="px-4 py-3 text-warm-gray dark:text-stone-300">
+                          <td className="px-4 py-3.5 text-stone-600 dark:text-stone-300">
                             {item.category || 'Uncategorized'}
                           </td>
-                          <td className="max-w-[220px] px-4 py-3 text-warm-gray dark:text-stone-400">
-                            {item.description ? (
-                              <span title={item.description}>
-                                {item.description.length > 90
-                                  ? `${item.description.slice(0, 90)}...`
-                                  : item.description}
-                              </span>
-                            ) : (
-                              <span className="text-stone-400 dark:text-stone-600">
-                                —
-                              </span>
-                            )}
-                          </td>
-                          <td className="px-4 py-3 text-right">
-                            <span className="font-medium text-charcoal dark:text-ivory">
+                          <td className="px-4 py-3.5 text-right tabular-nums">
+                            <span className={`font-semibold ${
+                              status === 'out'
+                                ? 'text-red-600 dark:text-red-400'
+                                : status === 'low'
+                                  ? 'text-amber-600 dark:text-amber-400'
+                                  : 'text-charcoal dark:text-ivory'
+                            }`}>
                               {formatNumber(Number(item.stock) || 0)}
                             </span>{' '}
-                            <span className="text-xs text-warm-gray dark:text-stone-400">
+                            <span className="text-xs text-stone-500 dark:text-stone-400">
                               {item.unit || 'pieces'}
                             </span>
-                            <div className="mt-1 ml-auto h-1.5 w-20 overflow-hidden rounded-full bg-soft-beige/40 dark:bg-stone-700">
+                            <div className="mt-1.5 ml-auto h-1.5 w-20 overflow-hidden rounded-full bg-soft-beige/50 dark:bg-stone-700">
                               <div
-                                className={`h-full ${
+                                className={`h-full rounded-full ${
                                   status === 'out'
                                     ? 'bg-red-500'
                                     : status === 'low'
                                       ? 'bg-amber-500'
-                                      : 'bg-green-500'
+                                      : 'bg-emerald-600'
                                 }`}
                                 style={{ width: `${stockWidth}%` }}
                               />
                             </div>
+                            {(status === 'out' || status === 'low') && (
+                              <p className={`mt-1 text-[11px] font-medium ${
+                                status === 'out' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'
+                              }`}>
+                                {status === 'out' ? 'Out of stock' : 'Running low'}
+                              </p>
+                            )}
                           </td>
-                          <td className="px-4 py-3 text-right text-charcoal dark:text-ivory">
+                          <td className="px-4 py-3.5 text-right font-medium tabular-nums text-charcoal dark:text-ivory">
                             {formatINR(Number(item.price) || 0)}
                           </td>
-                          <td className="px-4 py-3">
-                            <span
-                              className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_STYLES[status]}`}
-                            >
-                              {STATUS_LABELS[status]}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 text-xs text-warm-gray dark:text-stone-400">
+                          <td className="px-4 py-3.5 text-xs text-stone-500 dark:text-stone-400">
                             {formatDate(item.updated_at || item.created_at)}
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-4 py-3.5">
                             <ActionButtons
                               item={item}
                               onEdit={openEdit}
-                              onStock={openStock}
-                              onHistory={openHistory}
                               onDelete={setDeletingItem}
                             />
                           </td>
@@ -1998,7 +1946,7 @@ export default function InventoryAdminClient({
                 return (
                   <div
                     key={item.id}
-                    className={`rounded-sm border border-soft-beige/40 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 ${STATUS_ROW_STYLES[status]}`}
+                    className={`rounded-2xl border border-soft-beige/70 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm ${STATUS_ROW_STYLES[status]}`}
                   >
                     <div className="flex items-start gap-3">
                       <div className="h-16 w-16 shrink-0 overflow-hidden rounded border border-soft-beige/40 dark:border-stone-700 bg-cream dark:bg-stone-800">

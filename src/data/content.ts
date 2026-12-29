@@ -34,7 +34,7 @@ export const siteContent = {
   contact: {
     address: '19A, Ram Mohan Dutta Rd, Sreepally, Bhowanipore, Kolkata, West Bengal 700020',
     phone: '+91 73372 88823',
-    email: 'info@impacktgifting.com',
+    email: 'vrajeshshah13@gmail.com',
   },
   hero: {
     headline: 'Gifts That Make an Impression.',
